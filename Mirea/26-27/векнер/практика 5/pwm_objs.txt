@@ -1,0 +1,340 @@
+########## В файл ##########
+<object>
+   <name>`ToFile11`</name>
+   <class_name>`В файл`</class_name>
+   <obj_type>`100`</obj_type>
+   <point_count>`4`</point_count>
+   <visuallayer>`1`</visuallayer>
+   <points>
+    <type>`26`</type>
+    <value>`[(3760 , 2664),(3776 , 2664),(3760 , 2648),(3760 , 2684)]`</value>
+   </points>
+   <color>`16777215`</color>
+   <visual_props>
+    <data>
+     <name>`Name`</name>
+     <caption>`Имя`</caption>
+     <type>`4`</type>
+     <mode>`2`</mode>
+     <value>`ToFile11`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Основные`#13#10`expanded`#13#10`customhint Имя объекта на схеме (уникальное для листа)`#13#10</script>
+    </data>
+    <data>
+     <name>`ClassName`</name>
+     <caption>`Класс`</caption>
+     <type>`30`</type>
+     <mode>`2`</mode>
+     <value>`В файл`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Основные`#13#10`expanded`#13#10`customhint Имя класса объекта (идентификатор для сохранения в библиотеку блоков)`#13#10</script>
+    </data>
+    <data>
+     <name>`Hint`</name>
+     <caption>`Подсказка`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Подсказка`#13#10`expanded`#13#10`customhint Вспомогательный текст, выводимый при наведении указателя мыши на объект`#13#10</script>
+    </data>
+    <data>
+     <name>`HideHintOnEdit`</name>
+     <caption>`Блокировать подсказку при редактировании`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Подсказка`#13#10`expanded`#13#10`customhint Всегда отображать подсказку. При выключенной опции подсказка будет отображаться только в процессе расчета в режиме схемы "Индикация"`#13#10</script>
+    </data>
+    <data>
+     <name>`Visible`</name>
+     <caption>`Видимость при выполнении`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Внешний вид`#13#10`expanded`#13#10`customhint Отображать объект на схеме в процессе расчета в режиме схемы "Индикация"`#13#10</script>
+    </data>
+    <data>
+     <name>`Color`</name>
+     <caption>`Цвет`</caption>
+     <type>`3`</type>
+     <mode>`2`</mode>
+     <value>`16777215`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Внешний вид`#13#10`expanded`#13#10`customhint Основной цвет объекта`#13#10</script>
+    </data>
+    <data>
+     <name>`Points`</name>
+     <caption>`Координаты точек`</caption>
+     <type>`26`</type>
+     <mode>`2`</mode>
+     <value>`[(3760 , 2664),(3776 , 2664),(3760 , 2648),(3760 , 2684)]`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Положение и размер`#13#10`expanded`#13#10`customhint Координаты узловых точек объекта на схеме`#13#10</script>
+    </data>
+    <data>
+     <name>`Instance`</name>
+     <caption>`Ссылка`</caption>
+     <type>`29`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Интерактивность`#13#10`expanded`#13#10`customhint Вызов меню для связывания объекта с дополнительной панелью управления или командой`#13#10</script>
+    </data>
+    <data>
+     <name>`EditInstance`</name>
+     <caption>`Активировать ссылку при редактировании`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Интерактивность`#13#10`expanded`#13#10`customhint Вызывать связанное окно управления или команду, даже если схема не запущена на расчет`#13#10</script>
+    </data>
+    <data>
+     <name>`InstanceMode`</name>
+     <caption>`Действие для активации ссылки`</caption>
+     <type>`15`</type>
+     <mode>`2`</mode>
+     <value>
+      <items>`Двойной щелчок левой кнопкой`#13`Щелчок левой кнопкой`#13`Щелчок правой кнопкой`#13`Alt+левая кнопка мыши`#13`Alt+правая кнопка мыши`#13`Alt+двойной щелчок левой кнопкой`#13`Shift+двойной щелчок левой кнопкой`</items>
+      <index>`0`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Интерактивность`#13#10`expanded`#13#10`customhint Выбор типа взаимодействия с объектом для активации связи`#13#10</script>
+    </data>
+    <data>
+     <name>`Tag`</name>
+     <caption>`Ярлык`</caption>
+     <type>`1`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue>`0`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Служебные`#13#10`expanded`#13#10`customhint Дополнительный числовой идентификатор, который может быть присвоен конкретному объекту (используется опционально)`#13#10</script>
+    </data>
+    <data>
+     <name>`Template`</name>
+     <caption>`Шаблон автозаполнения`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Служебные`#13#10`expanded`#13#10`customhint Шаблон, используемый при генерации автоматических связей между свойствами объекта и сигналами БД`#13#10</script>
+    </data>
+    <data>
+     <name>`Layer`</name>
+     <caption>`Номер решателя`</caption>
+     <type>`1`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Служебные`#13#10`expanded`#13#10`customhint Номер математического решателя, который будет обрабатывать логику работы объекта в процессе расчета`#13#10</script>
+    </data>
+    <data>
+     <name>`OnInitScript`</name>
+     <caption>`Скрипт инициализации`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Скрипты`#13#10`expanded`#13#10`customhint Скрипт, выполняемый при установке объекта на схему, изменении значения свойства и запуске проекта на расчет`#13#10</script>
+    </data>
+    <data>
+     <name>`OnRunScript`</name>
+     <caption>`Скрипт исполнения`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Скрипты`#13#10`expanded`#13#10`customhint Скрипт, выполняемый при запуске проекта на расчет и далее на каждом шаге интегрирования`#13#10</script>
+    </data>
+    <data>
+     <name>`OnDestroyScript`</name>
+     <caption>`Скрипт уничтожения`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Скрипты`#13#10`expanded`#13#10`customhint Скрипт, выполняемый при удалении объекта со схемы`#13#10</script>
+    </data>
+    <data>
+     <n
+########## Математическая связь ##########
+<object>
+     <name>`MBTYWire`</name>
+     <class_name>`Математическая связь`</class_name>
+     <obj_type>`101`</obj_type>
+     <point_count>`1`</point_count>
+     <visuallayer>`0`</visuallayer>
+     <points>
+      <type>`26`</type>
+      <value>`[(3368 , 2536)]`</value>
+     </points>
+     <color>`-1`</color>
+     <visual_props>
+      <data>
+       <name>`Name`</name>
+       <caption>`Имя`</caption>
+       <type>`4`</type>
+       <mode>`2`</mode>
+       <value>`MBTYWire`</value>
+       <textvalue></textvalue>
+       <fconstant>`0`</fconstant>
+       <script>`group Основные`#13#10`expanded`#13#10`customhint Имя объекта на схеме (уникальное для листа)`#13#10</script>
+      </data>
+      <data>
+       <name>`ClassName`</name>
+       <caption>`Класс`</caption>
+       <type>`30`</type>
+       <mode>`2`</mode>
+       <value>`Математическая связь`</value>
+       <textvalue></textvalue>
+       <fconstant>`0`</fconstant>
+       <script>`group Основные`#13#10`expanded`#13#10`customhint Имя класса объекта (идентификатор для сохранения в библиотеку блоков)`#13#10</script>
+      </data>
+      <data>
+       <name>`Hint`</name>
+       <caption>`Подсказка`</caption>
+       <type>`8`</type>
+       <mode>`2`</mode>
+       <value></value>
+       <textvalue></textvalue>
+       <fconstant>`0`</fconstant>
+       <script>`group Подсказка`#13#10`expanded`#13#10`customhint Вспомогательный текст, выводимый при наведении указателя мыши на объект`#13#10</script>
+      </data>
+      <data>
+       <name>`HideHintOnEdit`</name>
+       <caption>`Блокировать подсказку при редактировании`</caption>
+       <type>`2`</type>
+       <mode>`2`</mode>
+       <value>`0`</value>
+       <textvalue></textvalue>
+       <fconstant>`0`</fconstant>
+       <script>`group Подсказка`#13#10`expanded`#13#10`customhint Всегда отображать подсказку. При выключенной опции подсказка будет отображаться только в процессе расчета в режиме схемы "Индикация"`#13#10</script>
+      </data>
+      <data>
+       <name>`Visible`</name>
+       <caption>`Видимость при выполнении`</caption>
+       <type>`2`</type>
+       <mode>`2`</mode>
+       <value>`1`</value>
+       <textvalue></textvalue>
+       <fconstant>`0`</fconstant>
+       <script>`group Внешний вид`#13#10`expanded`#13#10`customhint Отображать объект на схеме в процессе расчета в режиме схемы "Индикация"`#13#10</script>
+      </data>
+      <data>
+       <name>`Color`</name>
+       <caption>`Цвет`</caption>
+  
+########## Часы ##########
+<object>
+   <name>`ModelTime_source1`</name>
+   <class_name>`Часы`</class_name>
+   <obj_type>`100`</obj_type>
+   <point_count>`4`</point_count>
+   <visuallayer>`1`</visuallayer>
+   <points>
+    <type>`26`</type>
+    <value>`[(3392 , 2712),(3408 , 2712),(3392 , 2696),(3392 , 2732)]`</value>
+   </points>
+   <color>`16777215`</color>
+   <visual_props>
+    <data>
+     <name>`Name`</name>
+     <caption>`Имя`</caption>
+     <type>`4`</type>
+     <mode>`2`</mode>
+     <value>`ModelTime_source1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Основные`#13#10`expanded`#13#10`customhint Имя объекта на схеме (уникальное для листа)`#13#10</script>
+    </data>
+    <data>
+     <name>`ClassName`</name>
+     <caption>`Класс`</caption>
+     <type>`30`</type>
+     <mode>`2`</mode>
+     <value>`Часы`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Основные`#13#10`expanded`#13#10`customhint Имя класса объекта (идентификатор для сохранения в библиотеку блоков)`#13#10</script>
+    </data>
+    <data>
+     <name>`Hint`</name>
+     <caption>`Подсказка`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Подсказка`#13#10`expanded`#13#10`customhint Вспомогательный текст, выводимый при наведении указателя мыши на объект`#13#10</script>
+    </data>
+    <data>
+     <name>`HideHintOnEdit`</name>
+     <caption>`Блокировать подсказку при редактировании`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Подсказка`#13#10`expanded`#13#10`customhint Всегда отображать подсказку. При выключенной опции подсказка будет отображаться только в процессе расчета в режиме схемы "Индикация"`#13#10</script>
+    </data>
+    <data>
+     <name>`Visible`</name>
+     <caption>`Видимость при выполнении`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Внешний вид`#13#10`expanded`#13#10`customhint Отображать объект на схеме в процессе расчета в режиме схемы "Индикация"`#13#10</script>
+    </data>
+    <data>
+     <name>`Color`</name>
+     <caption>`Цвет`</caption>
+     <type>`3`</type>
+     <mode>`2`</mode>
+     <value>`16777215`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Внешний вид`#13#10`expanded`#13#10`customhint Основной цвет объекта`#13#10</script>
+    </data>
+    <data>
+     <name>`Points`</name>
+     <caption>`Координаты точек`</caption>
+     <type>`26`</type>
+     <mode>`2`</mode>
+     <value>`[(3392 , 2712),(3408 , 2712),(3392 , 2696),(3392 , 2732)]`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Положение и размер`#13#10`expanded`#13#10`customhint Координаты узловых точек объекта на схеме`#13#10</script>
+    </data>
+    <data>
+     <name>`Instance`</name>
+     <caption>`Ссылка`</caption>
+     <type>`29`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Интерактивность`#13#10`expanded`#13#10`customhint Вызов меню для связывания объекта с дополнительной панелью управления или командой`#13#10</script>
+    </data>
+    <data>
+     <name>`Ed
