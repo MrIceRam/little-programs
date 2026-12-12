@@ -1,0 +1,3 @@
+savescreenshot("D:\it\little-programs\Mirea\26-27\векнер\практика 4 GPT\work\sch1.png",2);
+gid=getgraphicidbyengine(getengineofblock(Scope));
+savegraphicscreenshot(gid,2,"D:\it\little-programs\Mirea\26-27\векнер\практика 4 GPT\work\grd.png");

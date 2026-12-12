@@ -1,0 +1,12 @@
+b0=createblock(getcurrentprojectid,"Ступенька");
+b1=createblock(getcurrentprojectid,"Переменные состояния");
+b2=createblock(getcurrentprojectid,"Передаточная функция общего вида");
+b3=createblock(getcurrentprojectid,"Временной график");
+b4=createblock(getcurrentprojectid,"Сумматор");
+b5=createblock(getcurrentprojectid,"Усилитель");
+b6=createblock(getcurrentprojectid,"Интегратор");
+b7=createblock(getcurrentprojectid,"Мультиплексор");
+b8=createblock(getcurrentprojectid,"Комментарий");
+b9=createblock(getcurrentprojectid,"Надпись");
+b10=createblock(getcurrentprojectid,"Передаточная функция");
+savescreenshot("D:\it\little-programs\Mirea\26-27\векнер\практика 4 GPT\work\test.png",2);
