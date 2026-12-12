@@ -1,0 +1,25 @@
+-- MySQL 8.0. Run this script in MySQL Workbench as a SQL script. UTF8MB4.
+CREATE DATABASE IF NOT EXISTS optimization_lab_full CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE optimization_lab_full;
+SET FOREIGN_KEY_CHECKS=0;
+DROP TABLE IF EXISTS `reviews`;
+DROP TABLE IF EXISTS `shipments`;
+DROP TABLE IF EXISTS `payments`;
+DROP TABLE IF EXISTS `order_items`;
+DROP TABLE IF EXISTS `orders`;
+DROP TABLE IF EXISTS `products`;
+DROP TABLE IF EXISTS `customers`;
+DROP TABLE IF EXISTS `warehouses`;
+DROP TABLE IF EXISTS `suppliers`;
+DROP TABLE IF EXISTS `categories`;
+CREATE TABLE `categories` (category_id INTEGER PRIMARY KEY,category_name VARCHAR(100) NOT NULL) ENGINE=InnoDB;
+CREATE TABLE `suppliers` (supplier_id INTEGER PRIMARY KEY,supplier_name VARCHAR(100) NOT NULL,country VARCHAR(60) NOT NULL) ENGINE=InnoDB;
+CREATE TABLE `warehouses` (warehouse_id INTEGER PRIMARY KEY,warehouse_name VARCHAR(100) NOT NULL,city VARCHAR(60) NOT NULL) ENGINE=InnoDB;
+CREATE TABLE `customers` (customer_id INTEGER PRIMARY KEY,full_name VARCHAR(120) NOT NULL,email VARCHAR(150) NOT NULL,region VARCHAR(40) NOT NULL,registered_at DATE NOT NULL) ENGINE=InnoDB;
+CREATE TABLE `products` (product_id INTEGER PRIMARY KEY,product_name VARCHAR(120) NOT NULL,category_id INTEGER NOT NULL,supplier_id INTEGER NOT NULL,warehouse_id INTEGER NOT NULL,price DECIMAL(12,2) NOT NULL,is_active SMALLINT NOT NULL) ENGINE=InnoDB;
+CREATE TABLE `orders` (order_id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL,order_date DATE NOT NULL,status VARCHAR(20) NOT NULL,channel VARCHAR(20) NOT NULL,total_amount DECIMAL(12,2) NOT NULL) ENGINE=InnoDB;
+CREATE TABLE `order_items` (order_item_id INTEGER PRIMARY KEY,order_id INTEGER NOT NULL,product_id INTEGER NOT NULL,quantity INTEGER NOT NULL,unit_price DECIMAL(12,2) NOT NULL) ENGINE=InnoDB;
+CREATE TABLE `payments` (payment_id INTEGER PRIMARY KEY,order_id INTEGER NOT NULL,method VARCHAR(30) NOT NULL,status VARCHAR(20) NOT NULL,paid_at DATE NOT NULL,amount DECIMAL(12,2) NOT NULL) ENGINE=InnoDB;
+CREATE TABLE `shipments` (shipment_id INTEGER PRIMARY KEY,order_id INTEGER NOT NULL,warehouse_id INTEGER NOT NULL,shipped_at DATE NOT NULL,status VARCHAR(20) NOT NULL) ENGINE=InnoDB;
+CREATE TABLE `reviews` (review_id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL,product_id INTEGER NOT NULL,rating SMALLINT NOT NULL,review_date DATE NOT NULL) ENGINE=InnoDB;
+SET FOREIGN_KEY_CHECKS=1;

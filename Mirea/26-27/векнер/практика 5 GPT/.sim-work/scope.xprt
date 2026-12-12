@@ -1,0 +1,1278 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Header>
+<project>
+ <fhidemenu>`0`</fhidemenu>
+ <winstate>`0`</winstate>
+ <formstyle>`0`</formstyle>
+ <statusbar>`1`</statusbar>
+ <hscrollbar>`1`</hscrollbar>
+ <visible>`1`</visible>
+ <timer>`200`</timer>
+ <left>`524`</left>
+ <top>`194`</top>
+ <right>`1445`</right>
+ <bottom>`906`</bottom>
+ <edit_left>`346`</edit_left>
+ <edit_top>`2`</edit_top>
+ <edit_right>`549`</edit_right>
+ <edit_bottom>`24`</edit_bottom>
+ <layer_left>`11`</layer_left>
+ <layer_top>`2`</layer_top>
+ <layer_right>`327`</layer_right>
+ <layer_bottom>`24`</layer_bottom>
+ <edit_visible>`1`</edit_visible>
+ <layer_visible>`1`</layer_visible>
+ <showmsgs>`1`</showmsgs>
+ <msgheight>`76`</msgheight>
+ <treeobjts>`9`</treeobjts>
+ <sorttree>`1`</sorttree>
+ <treetype>`0`</treetype>
+ <signalfilter>`*`</signalfilter>
+ <signalfilters>`*`</signalfilters>
+ <aacoef>`0`</aacoef>
+ <propload>`0`</propload>
+ <blkzoom>`0`</blkzoom>
+ <moverhtonrun>`0`</moverhtonrun>
+ <transcolor>`0`</transcolor>
+ <transcolorvalue>`0`</transcolorvalue>
+ <alphablendvalue>`255`</alphablendvalue>
+ <antialize>`1`</antialize>
+ <LBorderStyle>`2`</LBorderStyle>
+ <globalscaleline>`0`</globalscaleline>
+ <dragbymousemove>`0`</dragbymousemove>
+ <showhints>`1`</showhints>
+ <notbringfrontselected>`0`</notbringfrontselected>
+ <tabs>
+  <visible>`1`</visible>
+  <index>`0`</index>
+ </tabs>
+ <rststep>`1`</rststep>
+ <saverst>`0`</saverst>
+ <loadrst>`0`</loadrst>
+ <appendrst>`0`</appendrst>
+ <lastld>`0`</lastld>
+ <saverstwithdata>`0`</saverstwithdata>
+ <loadrstwithdata>`0`</loadrstwithdata>
+ <savescreenshot>`0`</savescreenshot>
+ <saverstfile></saverstfile>
+ <loadrstfile></loadrstfile>
+ <rststep_str>`1`</rststep_str>
+ <timemash_str>`1`</timemash_str>
+ <isrealtime>`1`</isrealtime>
+ <stepwrite>`0`</stepwrite>
+ <com_id></com_id>
+ <rstshift>`0`</rstshift>
+ <newrsttime>`0`</newrsttime>
+ <outstep>`0`</outstep>
+ <outstep_str>`0`</outstep_str>
+ <vlayers>`65535`</vlayers>
+ <enabled_vlayers>`65535`</enabled_vlayers>
+ <curent_vlayers>`1`</curent_vlayers>
+ <vlayersname>`Слой 1`#13#10`Слой 2`#13#10`Слой 3`#13#10`Слой 4`#13#10`Слой 5`#13#10`Слой 6`#13#10`Слой 7`#13#10`Слой 8`#13#10`Слой 9`#13#10`Слой 10`#13#10`Слой 11`#13#10`Слой 12`#13#10`Слой 13`#13#10`Слой 14`#13#10`Слой 15`#13#10`Слой 16`#13#10</vlayersname>
+ <printarea>`0`</printarea>
+ <prngridon>`0`</prngridon>
+ <lmargin>`20`</lmargin>
+ <rmargin>`5`</rmargin>
+ <tmargin>`5`</tmargin>
+ <bmargin>`5`</bmargin>
+ <wiresstartsize>`3`</wiresstartsize>
+ <printstartpoint_x>`0`</printstartpoint_x>
+ <printstartpoint_y>`0`</printstartpoint_y>
+ <printendpoint_x>`0`</printendpoint_x>
+ <printendpoint_y>`0`</printendpoint_y>
+ <dbplugin>`$(Root)\get_db.dll`</dbplugin>
+ <dbname></dbname>
+ <pluginname>`$(Root)\common.dll@project`</pluginname>
+ <plugindata>
+  <type>`18`</type>
+  <value>`00000000`</value>
+ </plugindata>
+ <layers>
+  <layer>
+   <color>`16777215`</color>
+   <linecolor>`0`</linecolor>
+   <linestyle>`0`</linestyle>
+   <linewidth>`1`</linewidth>
+   <visible>`1`</visible>
+   <enabled>`1`</enabled>
+   <active>`1`</active>
+   <name>`Автоматика`</name>
+   <caption></caption>
+   <helpfilename></helpfilename>
+   <helpkeyword></helpkeyword>
+   <addclslib></addclslib>
+   <groups>`МВТУ`#13#10</groups>
+   <pluginname>`$(Root)\mbtylib.dll@layer`</pluginname>
+   <parameters>
+    <data>
+     <name>`hmin`</name>
+     <caption>`Минимальный шаг`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0.25`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`hmax`</name>
+     <caption>`Максимальный шаг`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0.25`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`synstep`</name>
+     <caption>`Шаг синхронизации`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0.25`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`serial_mode`</name>
+     <caption>`Режим выполнения задачи в пакете`</caption>
+     <type>`15`</type>
+     <mode>`1`</mode>
+     <value>
+      <items>`Параллельный`#13#10`Последовательный`</items>
+      <index>`0`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`startstep`</name>
+     <caption>`Начальный шаг интегрирования (если 0 - выбирается автоматически)`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`intmet`</name>
+     <caption>`Метод интегрирования`</caption>
+     <type>`4`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`#13#10#13#10`ONITEMSSCRIPT`#13#10#9`include "set_methods_aliases.inc";`#13#10`ENDSCRIPT`</script>
+    </data>
+    <data>
+     <name>`starttime`</name>
+     <caption>`Начальное время расчёта`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`endtime`</name>
+     <caption>`Конечное время расчёта`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1E19`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`relerr`</name>
+     <caption>`Относительная ошибка`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0.0001`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`abserr`</name>
+     <caption>`Абсолютная ошибка`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1E-6`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`time_rel_error`</name>
+     <caption>`Относительная ошибка сравнения времени для дискретных блоков и источников`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1E-12`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`InitOutputsValue`</name>
+     <caption>`Начальное значение неинициализированных выходов блоков`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Основные параметры`</script>
+    </data>
+    <data>
+     <name>`comp_names`</name>
+     <caption>`Имя (имена) алгоритма`</caption>
+     <type>`8`</type>
+     <mode>`1`</mode>
+     <value>`my_diagram`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Генерация кода`</script>
+    </data>
+    <data>
+     <name>`debug_comp_name`</name>
+     <caption>`Текущий компонент`</caption>
+     <type>`4`</type>
+     <mode>`1`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Генерация кода`</script>
+    </data>
+    <data>
+     <name>`alternative_sys_name`</name>
+     <caption>`Имя системы`</caption>
+     <type>`4`</type>
+     <mode>`1`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Генерация кода`</script>
+    </data>
+    <data>
+     <name>`description`</name>
+     <caption>`Краткое описание схемы`</caption>
+     <type>`4`</type>
+     <mode>`1`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Генерация кода`</script>
+    </data>
+    <data>
+     <name>`scriptexchstep`</name>
+     <caption>`Шаг обмена данными скриптов и пересчёта параметров блоков`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`write_result_each_step`</name>
+     <caption>`Шаги, на которых данные выводятся на графики`</caption>
+     <type>`15`</type>
+     <mode>`1`</mode>
+     <value>
+      <items>`Шаги синхронизации`#13#10`Все шаги`</items>
+      <index>`1`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`precise_src_step`</name>
+     <caption>`Использовать уточнение шага для периодических источников и таймеров`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`useminsteponsteps`</name>
+     <caption>`Снижать шаг до минимального при ступенчатых переходах`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`algstepcontrol`</name>
+     <caption>`Использовать контроль шага по алгебраическим переменным для явных и DIRK методов`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`precition_end_time`</name>
+     <caption>`Использовать точную остановку при превышении конечного времени`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`StopMethod`</name>
+     <caption>`Способ остановки расчёта`</caption>
+     <type>`15`</type>
+     <mode>`1`</mode>
+     <value>
+      <items>`Полная остановка`#13#10`Пауза`</items>
+      <index>`0`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`loopmet`</name>
+     <caption>`Метод итерации петель`</caption>
+     <type>`15`</type>
+     <mode>`1`</mode>
+     <value>
+      <items>`Простая итерация`#13#10`Ньютона-Рафсона`#13#10`Бройдена`#13#10`Без итераций`</items>
+      <index>`1`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`maxloopit`</name>
+     <caption>`Максимальное к-во итераций`</caption>
+     <type>`1`</type>
+     <mode>`1`</mode>
+     <value>`10`</value>
+     <textvalue>`10`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`jacoby_mode`</name>
+     <caption>`Алгоритм расчёта Якобиана`</caption>
+     <type>`15`</type>
+     <mode>`1`</mode>
+     <value>
+      <items>`По всей модели`#13#10`По зависимостям блоков`</items>
+      <index>`0`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`jacoby_linear_opt`</name>
+     <caption>`Оптимизировать пересчёт функции для линейных коэффициентов матрицы Якоби`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`PrecitionSync`</name>
+     <caption>`Использовать точную синхронизацию`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`limit_min_step`</name>
+     <caption>`Не понижать шаг ниже минимального при точной синхронизации`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`round_step_by_hmin`</name>
+     <caption>`Округлить шаг кратно минимальному шагу интегрирования`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`control_name`</name>
+     <caption>`Имя контрольного модуля (для компонентов)`</caption>
+     <type>`4`</type>
+     <mode>`1`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Генерация кода`</script>
+    </data>
+    <data>
+     <name>`func_prefix`</name>
+     <caption>`Префикс имени подпрограммы`</caption>
+     <type>`4`</type>
+     <mode>`1`</mode>
+     <value>`s`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Генерация кода`</script>
+    </data>
+    <data>
+     <name>`gen_name`</name>
+     <caption>`Идентификатор типа модуля`</caption>
+     <type>`4`</type>
+     <mode>`1`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Генерация кода`</script>
+    </data>
+    <data>
+     <name>`showvalues`</name>
+     <caption>`Показать все значения линий`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Визуализация данных`</script>
+    </data>
+    <data>
+     <name>`highlight`</name>
+     <caption>`Подсвечивать линии связи`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Визуализация данных`</script>
+    </data>
+    <data>
+     <name>`hvalue`</name>
+     <caption>`Значение перехода подсветки`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue>`0`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Визуализация данных`</script>
+    </data>
+    <data>
+     <name>`hcolor`</name>
+     <caption>`Цвет подсвеченной линии`</caption>
+     <type>`3`</type>
+     <mode>`1`</mode>
+     <value>`16711935`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Визуализация данных`</script>
+    </data>
+    <data>
+     <name>`lcolor`</name>
+     <caption>`Цвет неподсвеченной линии`</caption>
+     <type>`3`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Визуализация данных`</script>
+    </data>
+    <data>
+     <name>`remote_debug_mode`</name>
+     <caption>`Режим отладки`</caption>
+     <type>`15`</type>
+     <mode>`1`</mode>
+     <value>
+      <items>`Из общих настроек`#13#10`Локальный`#13#10`Удалённый`#13#10`Получать только входы`</items>
+      <index>`0`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Удалённая отладка кода`</script>
+    </data>
+    <data>
+     <name>`common_remote_translate`</name>
+     <caption>`Транслировать все входы алгоритмов в исполнительную систему и все выходы из неё`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Удалённая отладка кода`</script>
+    </data>
+    <data>
+     <name>`download_all_signals_auto`</name>
+     <caption>`Получать все используемые в скриптах сигналы из исполнительной системы при отладке`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Удалённая отладка кода`</script>
+    </data>
+    <data>
+     <name>`connectstr`</name>
+     <caption>`Адрес(а) сервера(ов) при удалённой отладке (пусто-из общих настроек)`</caption>
+     <type>`8`</type>
+     <mode>`1`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Удалённая отладка кода`</script>
+    </data>
+    <data>
+     <name>`connectconf`</name>
+     <caption>`Другое имя конфигурации загрузки при удалённой отладке (пусто-из общих настроек)`</caption>
+     <type>`4`</type>
+     <mode>`1`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Удалённая отладка кода`</script>
+    </data>
+    <data>
+     <name>`usesignalsort`</name>
+     <caption>`Учитывать в сортировке использование сигналов в блоках чтения-записи сигналов`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Сортировка блоков`</script>
+    </data>
+    <data>
+     <name>`signalsortlooperror`</name>
+     <caption>`Учитывать петли для блоков чтения-записи сигналов`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Сортировка блоков`</script>
+    </data>
+    <data>
+     <name>`useconditionsort`</name>
+     <caption>`Учитывать в сортировке блоки условного выполнения субмоделей`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Сортировка блоков`</script>
+    </data>
+    <data>
+     <name>`usepropassignsort`</name>
+     <caption>`Учитывать присвоение свойств при сортировке модели`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Сортировка блоков`</script>
+    </data>
+    <data>
+     <name>`useoutreplace`</name>
+     <caption>`Использовать переподключение выходов напрямую к источнику для блоков чтения сигналов`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Сортировка блоков`</script>
+    </data>
+    <data>
+     <name>`writeonlyonsync`</name>
+     <caption>`Записывать сигналы только на шаге синхронизации в синхронизирующем потоке`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`f_use_delayed_signal_write`</name>
+     <caption>`Использовать отложенную запись сигналов на шагах синхронизации`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`writesignalsoninitstate`</name>
+     <caption>`Записывать значения всех сигналов при инициализации`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`internal_rt_sleep`</name>
+     <caption>`Использовать задержку реального времени на внутренних шагах`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`check_remote_consts`</name>
+     <caption>`Проверка свойств блоков при старте в удалённом режиме`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Удалённая отладка кода`</script>
+    </data>
+    <data>
+     <name>`fremote_sync_method`</name>
+     <caption>`Способ синхронизации параметров блоков при проверке свойств`</caption>
+     <type>`15`</type>
+     <mode>`1`</mode>
+     <value>
+      <items>`Не выполнять`#13#10`По модели`#13#10`По исполнительной системе`</items>
+      <index>`0`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Удалённая отладка кода`</script>
+    </data>
+    <data>
+     <name>`usereconnect`</name>
+     <caption>`Использовать автоматическое пересоединение при разрыве связи`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Удалённая отладка кода`</script>
+    </data>
+    <data>
+     <name>`dbrestartfileload`</name>
+     <caption>`Имя файла чтения рестарта базы сигналов`</caption>
+     <type>`16`</type>
+     <mode>`1`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`dbrestartfilewrite`</name>
+     <caption>`Имя файла записи рестарта базы сигналов`</caption>
+     <type>`16`</type>
+     <mode>`1`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Управление расчётом`</script>
+    </data>
+    <data>
+     <name>`show_numbers`</name>
+     <caption>`Отображать числа вместо β, k, τ, T в блоках (где применимо)`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Визуализация данных`</script>
+    </data>
+    <data>
+     <name>`ode_lsolver_name`</name>
+     <caption>`Модуль решения разреженной СЛАУ`</caption>
+     <type>`4`</type>
+     <mode>`1`</mode>
+     <value>`klu_dll`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения СЛАУ`#13#10#13#10`ONITEMSSCRIPT`#13#10#9`include "set_splae_method.inc";`#13#10`ENDSCRIPT`</script>
+    </data>
+    <data>
+     <name>`ode_jmax`</name>
+     <caption>`Максимальное число делений шага для НАУ`</caption>
+     <type>`1`</type>
+     <mode>`1`</mode>
+     <value>`8`</value>
+     <textvalue>`8`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_realzero`</name>
+     <caption>`Ноль для при решении НАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1E-80`</value>
+     <textvalue>`1.0e-80`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_kerr_loop`</name>
+     <caption>`Максимальная допустимая ошибка при решении НАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0.1`</value>
+     <textvalue>`0.1`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_teta1_loop`</name>
+     <caption>`Коэффициент оценки сходимости итераций при решении НАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0.1`</value>
+     <textvalue>`0.1`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_teta_min`</name>
+     <caption>`Минимальное ограничение для teta при решении НАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0.001`</value>
+     <textvalue>`0.001`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_teta_0999`</name>
+     <caption>`Единичное teta при решении НАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0.999`</value>
+     <textvalue>`0.999`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_teta_max`</name>
+     <caption>`Максимальное teta при решении НАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1000`</value>
+     <textvalue>`1000`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_d_min_loop`</name>
+     <caption>`Абсолютное приращение переменных при решении НАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1E-16`</value>
+     <textvalue>`1e-16`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_d_jacoby`</name>
+     <caption>`Относительное приращение переменных при расчёте Якобиана`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1E-6`</value>
+     <textvalue>`1.0e-6`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_min_delta_step`</name>
+     <caption>`Минимальное относительное ограничение изменения шага`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1.05`</value>
+     <textvalue>`1.05`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_max_delta_step`</name>
+     <caption>`Максимальное ограничение для деления шага на 2`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`2.05`</value>
+     <textvalue>`2.05`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_fmax`</name>
+     <caption>`Верхнее ограничение для значений алгебраических функций`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1E100`</value>
+     <textvalue>`1e100`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_sp_iter_flag`</name>
+     <caption>`Флаг итерационного уточнения решения разреженной СЛАУ`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения СЛАУ`</script>
+    </data>
+    <data>
+     <name>`ode_sp_rows`</name>
+     <caption>`Число просматриваемых строк разреженной СЛАУ`</caption>
+     <type>`1`</type>
+     <mode>`1`</mode>
+     <value>`3`</value>
+     <textvalue>`3`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения СЛАУ`</script>
+    </data>
+    <data>
+     <name>`ode_sp_tb`</name>
+     <caption>`Барьер при решении разреженной СЛАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue>`0`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения СЛАУ`</script>
+    </data>
+    <data>
+     <name>`ode_sp_tu`</name>
+     <caption>`Коэффициент численной устойчивости решения разреженной СЛАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1`</value>
+     <textvalue>`1`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения СЛАУ`</script>
+    </data>
+    <data>
+     <name>`ode_sp_maxiter`</name>
+     <caption>`Максималльное к-во итераций при решении разреженной СЛАУ`</caption>
+     <type>`1`</type>
+     <mode>`1`</mode>
+     <value>`20`</value>
+     <textvalue>`20`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения СЛАУ`</script>
+    </data>
+    <data>
+     <name>`ode_sp_eps`</name>
+     <caption>`Допустимая относительная ошибка итераций при решении разреженной СЛАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`0.0001`</value>
+     <textvalue>`0.0001`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения СЛАУ`</script>
+    </data>
+    <data>
+     <name>`ode_sp_abserr`</name>
+     <caption>`Допустимая абсолютная ошибка при решении разреженной СЛАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1E-15`</value>
+     <textvalue>`1.0e-15`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения СЛАУ`</script>
+    </data>
+    <data>
+     <name>`ode_sp_errdxstart`</name>
+     <caption>`Максимальная начальная ошибка при решении разреженной СЛАУ`</caption>
+     <type>`0`</type>
+     <mode>`1`</mode>
+     <value>`1E30`</value>
+     <textvalue>`1.0e30`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения СЛАУ`</script>
+    </data>
+    <data>
+     <name>`ode_accuracy_error`</name>
+     <caption>`Выдавать предупреждения  о недостижении точности интегрирования`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_n_accuracy_errors`</name>
+     <caption>`Максимальное количество сообщений о недостижении точности интегрирования`</caption>
+     <type>`1`</type>
+     <mode>`1`</mode>
+     <value>`3`</value>
+     <textvalue>`3`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`ode_impl_iterate_loop_start`</name>
+     <caption>`Итерировать алгебраические петли при старте для неявных методов`</caption>
+     <type>`2`</type>
+     <mode>`1`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Тонкие настройки решения НАУ`</script>
+    </data>
+    <data>
+     <name>`BDF_order_LC`</name>
+     <caption>`Порядок метода BDF для дискретных моделей индуктивности и ёмкости библиотеки "ас - Электрика"`</caption>
+     <type>`15`</type>
+     <mode>`1`</mode>
+     <value>
+      <items>`1`#13#10`2`#13#10`3`</items>
+      <index>`1`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`SECTION Электрические схемы`</script>
+    </data>
+   </parameters>
+   <plugindata>
+    <type>`18`</type>
+    <value>`00000000`</value>
+   </plugindata>
+  </layer>
+ </layers>
+ <page>
+  <name>`D:\it\little-programs\Mirea\26-27\векнер\практика 5 GPT\.sim-work\scope.xprt`</name>
+  <script>`x = time;`#13#10`y1 = sin(time/10);`#13#10`y2 = sin(time/5);`</script>
+  <visible>`1`</visible>
+  <x>`296.526804172845`</x>
+  <y>`233.370665102838`</y>
+  <width>`921`</width>
+  <height>`712`</height>
+  <scalex>`1`</scalex>
+  <scaley>`1`</scaley>
+  <angle>`0`</angle>
+  <backcolor>`16777215`</backcolor>
+  <transparent>`0`</transparent>
+  <calcany>`0`</calcany>
+  <snap>`1`</snap>
+  <snapstep>`8`</snapstep>
+  <grid>`1`</grid>
+  <imagemode>`1`</imagemode>
+  <curentlayer>`0`</curentlayer>
+  <objectsnap>`0`</objectsnap>
+  <printable>`1`</printable>
+  <scalelines>`0`</scalelines>
+  <usepagelayers>`0`</usepagelayers>
+  <groups></groups>
+  <signal_list>
+  </signal_list>
+  <object>
+   <name>`Plot`</name>
+   <class_name>`Plot`</class_name>
+   <obj_type>`33`</obj_type>
+   <point_count>`4`</point_count>
+   <visuallayer>`0`</visuallayer>
+   <points>
+    <type>`26`</type>
+    <value>`[(-104 , -112),(336 , -112),(-104 , 232),(336 , 232)]`</value>
+   </points>
+   <color>`0`</color>
+   <visual_props>
+    <data>
+     <name>`Name`</name>
+     <caption>`Имя`</caption>
+     <type>`4`</type>
+     <mode>`2`</mode>
+     <value>`Plot`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Основные`#13#10`expanded`#13#10`customhint Имя объекта на схеме (уникальное для листа)`#13#10</script>
+    </data>
+    <data>
+     <name>`ClassName`</name>
+     <caption>`Класс`</caption>
+     <type>`30`</type>
+     <mode>`2`</mode>
+     <value>`Plot`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Основные`#13#10`expanded`#13#10`customhint Имя класса объекта (идентификатор для сохранения в библиотеку блоков)`#13#10</script>
+    </data>
+    <data>
+     <name>`Hint`</name>
+     <caption>`Подсказка`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Подсказка`#13#10`expanded`#13#10`customhint Вспомогательный текст, выводимый при наведении указателя мыши на объект`#13#10</script>
+    </data>
+    <data>
+     <name>`HideHintOnEdit`</name>
+     <caption>`Блокировать подсказку при редактировании`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Подсказка`#13#10`expanded`#13#10`customhint Всегда отображать подсказку. При выключенной опции подсказка будет отображаться только в процессе расчета в режиме схемы "Индикация"`#13#10</script>
+    </data>
+    <data>
+     <name>`Visible`</name>
+     <caption>`Видимость при выполнении`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Внешний вид`#13#10`expanded`#13#10`customhint Отображать объект на схеме в процессе расчета в режиме схемы "Индикация"`#13#10</script>
+    </data>
+    <data>
+     <name>`Color`</name>
+     <caption>`Цвет`</caption>
+     <type>`3`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Внешний вид`#13#10`expanded`#13#10`customhint Основной цвет объекта`#13#10</script>
+    </data>
+    <data>
+     <name>`Points`</name>
+     <caption>`Координаты точек`</caption>
+     <type>`26`</type>
+     <mode>`2`</mode>
+     <value>`[(-104 , -112),(336 , -112),(-104 , 232),(336 , 232)]`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Положение и размер`#13#10`expanded`#13#10`customhint Координаты узловых точек объекта на схеме`#13#10</script>
+    </data>
+    <data>
+     <name>`Instance`</name>
+     <caption>`Ссылка`</caption>
+     <type>`29`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Интерактивность`#13#10`expanded`#13#10`customhint Вызов меню для связывания объекта с дополнительной панелью управления или командой`#13#10</script>
+    </data>
+    <data>
+     <name>`EditInstance`</name>
+     <caption>`Активировать ссылку при редактировании`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Интерактивность`#13#10`expanded`#13#10`customhint Вызывать связанное окно управления или команду, даже если схема не запущена на расчет`#13#10</script>
+    </data>
+    <data>
+     <name>`InstanceMode`</name>
+     <caption>`Действие для активации ссылки`</caption>
+     <type>`15`</type>
+     <mode>`2`</mode>
+     <value>
+      <items>`Двойной щелчок левой кнопкой`#13`Щелчок левой кнопкой`#13`Щелчок правой кнопкой`#13`Alt+левая кнопка мыши`#13`Alt+правая кнопка мыши`#13`Alt+двойной щелчок левой кнопкой`#13`Shift+двойной щелчок левой кнопкой`</items>
+      <index>`0`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Интерактивность`#13#10`expanded`#13#10`customhint Выбор типа взаимодействия с объектом для активации связи`#13#10</script>
+    </data>
+    <data>
+     <name>`Tag`</name>
+     <caption>`Ярлык`</caption>
+     <type>`1`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue>`0`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Служебные`#13#10`expanded`#13#10`customhint Дополнительный числовой идентификатор, который может быть присвоен конкретному объекту (используется опционально)`#13#10</script>
+    </data>
+    <data>
+     <name>`Template`</name>
+     <caption>`Шаблон автозаполнения`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Служебные`#13#10`expanded`#13#10`customhint Шаблон, используемый при генерации автоматических связей между свойствами объекта и сигналами БД`#13#10</script>
+    </data>
+    <data>
+     <name>`Layer`</name>
+     <caption>`Номер решателя`</caption>
+     <type>`1`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Служебные`#13#10`expanded`#13#10`customhint Номер математического решателя, который будет обрабатывать логику работы объекта в процессе расчета`#13#10</script>
+    </data>
+    <data>
+     <name>`OnInitScript`</name>
+     <caption>`Скрипт инициализации`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Скрипты`#13#10`expanded`#13#10`customhint Скрипт, выполняемый при установке объекта на схему, изменении значения свойства и запуске проекта на расчет`#13#10</script>
+    </data>
+    <data>
+     <name>`OnRunScript`</name>
+     <caption>`Скрипт исполнения`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Скрипты`#13#10`expanded`#13#10`customhint Скрипт, выполняемый при запуске проекта на расчет и далее на каждом шаге интегрирования`#13#10</script>
+    </data>
+    <data>
+     <name>`OnDestroyScript`</name>
+     <caption>`Скрипт уничтожения`</caption>
+     <type>`8`</type>
+     <mode>`2`</mode>
+     <value></value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Скрипты`#13#10`expanded`#13#10`customhint Скрипт, выполняемый при удалении объекта со схемы`#13#10</script>
+    </data>
+    <data>
+     <name>`LockSizes`</name>
+     <caption>`Блокировать изменение размеров`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Положение и размер`#13#10`expanded`#13#10`customhint Запретить ручное изменение размеров объекта на схеме (Изменение размеров объекта через скрипты допускается)`#13#10</script>
+    </data>
+    <data>
+     <name>`MouseIn`</name>
+     <caption>`Указатель в пределах объекта`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Служебные`#13#10`expanded`#13#10`customhint Служебный флаг, сигнализирующий, что указатель мыши находится внутри объекта`#13#10</script>
+    </data>
+    <data>
+     <name>`NotBringToFrontIfSelected`</name>
+     <caption>`Сохранять порядок перерисовки при выделении`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`0`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Служебные`#13#10`expanded`#13#10`customhint Когда включено выделенный объект может быть частично или полностью скрыт более новыми объектами`#13#10</script>
+    </data>
+    <data>
+     <name>`Width`</name>
+     <caption>`Ширина`</caption>
+     <type>`0`</type>
+     <mode>`2`</mode>
+     <value>`440`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Положение и размер`#13#10`expanded`#13#10`customhint Ширина объекта на схеме`#13#10</script>
+    </data>
+    <data>
+     <name>`Height`</name>
+     <caption>`Высота`</caption>
+     <type>`0`</type>
+     <mode>`2`</mode>
+     <value>`344`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Положение и размер`#13#10`expanded`#13#10`customhint Высота объекта на схеме`#13#10</script>
+    </data>
+    <data>
+     <name>`XValue`</name>
+     <caption>`Значение X`</caption>
+     <type>`13`</type>
+     <mode>`2`</mode>
+     <value>`[[14.25];[14.25]]`</value>
+     <textvalue>`[[x],[x]]`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Данные и значения`#13#10`expanded`#13#10`customhint Матрица аргументов`#13#10</script>
+    </data>
+    <data>
+     <name>`YValue`</name>
+     <caption>`Значение Y`</caption>
+     <type>`13`</type>
+     <mode>`2`</mode>
+     <value>`[[0.989390528950295];[0.287478012342544]]`</value>
+     <textvalue>`[[y1],[y2]]`</textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Данные и значения`#13#10`expanded`#13#10`customhint Матрица значений некоторой функциональной зависимости`#13#10</script>
+    </data>
+    <data>
+     <name>`Enabled`</name>
+     <caption>`Активность графика`</caption>
+     <type>`2`</type>
+     <mode>`2`</mode>
+     <value>`1`</value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Основные`#13#10`expanded`#13#10`customhint Отключение опции блокирует возможность взаимодействовать с вложенным объектом`#13#10</script>
+    </data>
+    <data>
+     <name>`PlotMode`</name>
+     <caption>`Режим графика`</caption>
+     <type>`15`</type>
+     <mode>`2`</mode>
+     <value>
+      <items>`График`#13`Гистограмма`</items>
+      <index>`0`</index>
+     </value>
+     <textvalue></textvalue>
+     <fconstant>`0`</fconstant>
+     <script>`group Основные`#13#10`expanded`#13#10`customhint Режим отображения значений, хранящихся в соответствующих матрицах`#13#10</script>
+    </data>
+   </visual_props>
+   <width>`440`</width>
+   <height>`344`</height>
+  </object>
+  <connect_list>
+  </connect_list>
+ </page>
+</project>
+<datamanager>
+ <visible>`0`</visible>
+ <left>`0`</left>
+ <right>`0`</right>
+ <top>`0`</top>
+ <bottom>`0`</bottom>
+ <style>`0`</style>
+</datamanager>
+</Header>
