@@ -1,0 +1,3 @@
+savescreenshot("D:\it\little-programs\Mirea\26-27\векнер\практика 4 GPT\work\exam_scheme.png",2);
+gid=getgraphicidbyengine(getengineofblock(Scope));
+setgraphicname(gid,0,"W(s)");setgraphicname(gid,1,"Фробениус");setgraphicname(gid,2,"Жордан");setgraphiclinewidth(gid,0,8);setgraphiclinewidth(gid,1,5);setgraphiclinewidth(gid,2,2);redrawgraphic(gid);savegraphicscreenshot(gid,2,"D:\it\little-programs\Mirea\26-27\векнер\практика 4 GPT\work\exam_plot.png");
