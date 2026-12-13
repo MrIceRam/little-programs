@@ -1,0 +1,126 @@
+var pid,bb,ll,ii:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+addstringlist(ll,datatostr(setprop(pid,"hmax",0.0002)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getprop(pid,"hmax")),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+bb=createblock(pid,"Синусоида");
+addstringlist(ll,datatostr(bb),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+if bb>0 then begin  
+initobject(bb);
+addstringlist(ll,datatostr(getobjpoint(bb,3)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,4)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,1)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,2)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getblockportcount(bb)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+for (ii=0,getblockportcount(bb)-1) begin
+addstringlist(ll,datatostr(getportpoint(getblockportid(bb,ii))),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+end;end;
+bb=createblock(pid,"Сумматор");
+addstringlist(ll,datatostr(bb),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+if bb>0 then begin  
+addstringlist(ll,datatostr(setpropasstring(bb,"a","[1,1,1]")),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+initobject(bb);
+addstringlist(ll,datatostr(getobjpoint(bb,3)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,4)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,1)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,2)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getblockportcount(bb)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+for (ii=0,getblockportcount(bb)-1) begin
+addstringlist(ll,datatostr(getportpoint(getblockportid(bb,ii))),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+end;end;
+bb=createblock(pid,"Усилитель");
+addstringlist(ll,datatostr(bb),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+if bb>0 then begin  
+initobject(bb);
+addstringlist(ll,datatostr(getobjpoint(bb,3)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,4)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,1)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,2)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getblockportcount(bb)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+for (ii=0,getblockportcount(bb)-1) begin
+addstringlist(ll,datatostr(getportpoint(getblockportid(bb,ii))),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+end;end;
+bb=createblock(pid,"Задержка на шаг интегрирования");
+addstringlist(ll,datatostr(bb),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+if bb>0 then begin  
+initobject(bb);
+addstringlist(ll,datatostr(getobjpoint(bb,3)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,4)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,1)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,2)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getblockportcount(bb)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+for (ii=0,getblockportcount(bb)-1) begin
+addstringlist(ll,datatostr(getportpoint(getblockportid(bb,ii))),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+end;end;
+bb=createblock(pid,"Временной график");
+addstringlist(ll,datatostr(bb),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+if bb>0 then begin  
+addstringlist(ll,datatostr(setprop(bb,"InPortCount",2)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+initobject(bb);
+addstringlist(ll,datatostr(getobjpoint(bb,3)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,4)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,1)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,2)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getblockportcount(bb)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+for (ii=0,getblockportcount(bb)-1) begin
+addstringlist(ll,datatostr(getportpoint(getblockportid(bb,ii))),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+end;end;
+bb=createblock(pid,"В файл");
+addstringlist(ll,datatostr(bb),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+if bb>0 then begin  
+initobject(bb);
+addstringlist(ll,datatostr(getobjpoint(bb,3)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,4)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,1)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getobjpoint(bb,2)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+addstringlist(ll,datatostr(getblockportcount(bb)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+for (ii=0,getblockportcount(bb)-1) begin
+addstringlist(ll,datatostr(getportpoint(getblockportid(bb,ii))),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\info.txt");
+end;end;
+saveproject(pid,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\work\check.prt");

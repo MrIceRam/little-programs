@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><title>БПФ · Вариант 19</title>
+<style>body{margin:4% auto;width:92%;max-width:980px;background:#f2f5fa;color:#16304a;font:17px Segoe UI}canvas{width:100%;background:white;border-radius:12px}input{width:80px;padding:7px}b{margin-right:24px}h2{font-size:20px}</style>
+<h1>БПФ и окна Гаусса · 19</h1>
+<p>512 отсчётов · 4000 Гц · Δf = 7,8125 Гц</p>
+<label>Частота синусоиды, Гц <input type=number min=1 max=1999 step=any value=500 id=tone></label>
+<label><input type=checkbox id=ka>Добавить окна Кайзера (пунктир)</label>
+<p id=legend></p><canvas id=plot width=980 height=350></canvas>
+<h2>Спектрограммы для трёх значений σ</h2>
+<p>Смена частоты с 500 на 560 Гц и импульс 1200 Гц длительностью 10 мс. Светлые участки соответствуют большей амплитуде.</p>
+<canvas id=spec width=980 height=540></canvas>
+<script>
+const pi=Math.PI,sin=Math.sin,N=512,arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),sum=a=>a.reduce((x,y)=>x+y,0)
+function fft(a,m){
+ let r=new Float64Array(m),q=new Float64Array(m);r.set(a)
+ for(let i=1,j=0;i<m;i++){let b=m>>1;while(j&b){j^=b;b>>=1}j^=b;if(i<j)[r[i],r[j]]=[r[j],r[i]]}
+ for(let h=1;h<m;h*=2)for(let k=0;k<h;k++){
+ let c=Math.cos(pi*k/h),s=-sin(pi*k/h)
+ for(let j=k;j<m;j+=2*h){let l=j+h,x=c*r[l]-s*q[l],y=s*r[l]+c*q[l];r[l]=r[j]-x;q[l]=q[j]-y;r[j]+=x;q[j]+=y}}
+ return arr(m/2+1,i=>20*Math.log10(Math.hypot(r[i],q[i])*(i&&i<m/2?2:1)+1e-16))}
+function I(x){let a=1,b=1;for(let i=1;i<110;i++){a*=x*x/(4*i*i);b+=a}return b}
+let colors=['#1462ca','#008469','#c43e22'],S=[.1,.2,.4],B=[99.4,24.4,5.8],g=plot.getContext('2d'),v=spec.getContext('2d')
+function win(j,k){let w=arr(N,i=>{let u=i/255.5-1;return k?I(B[j]*Math.sqrt(1-u*u)):Math.exp(-.5*(u/S[j])**2)}),z=sum(w);return w.map(x=>x/z)}
+legend.innerHTML=S.map((s,j)=>'<b style="color:'+colors[j]+'">σ = '+s+' · β ≈ '+B[j]+'</b>').join('')
+function draw(){
+g.clearRect(0,0,980,350);g.font='15px Segoe UI';g.fillStyle='#16304a';g.setLineDash([])
+let f=+tone.value,lo=Math.max(0,Math.min(1700,f-150))
+for(let i=0;i<=6;i++){g.fillText(-30*i+' дБ',4,26+i*48);g.fillText((lo+i*50)+' Гц',52+143*i,337);g.fillStyle='#dde5ed';g.fillRect(75,20+i*48,858,1);g.fillStyle='#16304a'}
+for(let k=0;k<=+ka.checked;k++)S.forEach((s,j)=>{
+let a=fft(win(j,k).map((w,i)=>w*sin(2*pi*f*i/4000)),16384)
+g.strokeStyle=colors[j];g.lineWidth=1.6;g.setLineDash(k?[6,4]:[]);g.beginPath()
+a.forEach((d,i)=>{let x=i*4000/16384-lo;if(x>=0&&x<=300)g.lineTo(75+x*2.86,20-1.6*Math.max(-180,d))});g.stroke()})}
+tone.oninput=ka.onchange=draw;draw()
+v.font='15px Segoe UI'
+S.forEach((s,j)=>{let w=win(j,0),y=12+j*178
+for(let n=0;n<4000;n+=16){
+let a=fft(w.map((u,i)=>{let t=(n+i-256)/4000;return t<0||t>=1?0:u*(sin(2*pi*t*(t<.5?500:560))+(t>=.25&&t<.26?sin(2400*pi*t):0))}),512)
+for(let i=0;i<180;i++){let z=Math.max(0,1+a[i]/120);v.fillStyle='hsl('+(230-190*z)+',85%,'+(12+60*z)+'%)';v.fillRect(96+n*.21,y+143-i*.8,4,1.2)}}
+v.fillStyle='#16304a';v.fillText('σ = '+s,10,y+65);v.fillText('1400 Гц',10,y+13);v.fillText('0 Гц',10,y+144);for(let i=0;i<5;i++)v.fillText(i/4+' с',92+i*210,y+163)})
+</script>
+
