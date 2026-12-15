@@ -1,0 +1,1 @@
+var pid:integer; pid=getcurrentprojectid; setpropasstring(getobj(2),"w","[376.99111843077515]");setpropasstring(getobj(45),"w","[376.99111843077515]");saveproject(pid,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\_check\build\Freq.prt");
