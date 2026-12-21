@@ -1,0 +1,14 @@
+Константа
+1
+constLabel
+0
+Константа
+1
+constLabel
+0
+Константа
+1
+constLabel
+0
+График Y от X
+2

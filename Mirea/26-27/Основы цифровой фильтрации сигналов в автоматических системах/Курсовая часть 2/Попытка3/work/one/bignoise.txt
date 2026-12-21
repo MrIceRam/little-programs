@@ -1,0 +1,3 @@
+setformsize(2120,1340);
+zoomrect(-1090,-478,1090,486);
+savescreenshot("D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\bignoise.png",2);

@@ -1,0 +1,25 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+var mm:array2;
+var seg:array=512#0;
+var pw:array=257#0;
+fw=linspace(0,2500,257);
+wnd=0.5-0.5*cos(2*pi*linspace(0,511,512)/512);
+
+// ќценка ”элча, окно ’анна 512, сдвиг 256
+mm=loadtab("White\Bilinear19_x.dat");
+savetab([wnd,wnd],"w0.dat");
+pw=257#0;
+for(kk=0,0) begin
+ for(jj=1,512) seg[jj]=mm[2,kk*256+jj];
+ savetab([seg,wnd],"w1.dat");
+ sp0=abs(fft((seg-mean(seg))*wnd));
+ savetab([seg,sp0],"w2.dat");
+ for(jj=1,257) pw[jj]=pw[jj]+sp0[jj]*sp0[jj];
+end;
+savetab([fw,pw],"w3.dat");
+pw[1]=pw[1]/2;
+pw[257]=pw[257]/2;
+for(jj=1,257) pw[jj]=10*ln(2*pw[jj]/(38*5000*sum(wnd*wnd)))/ln(10);
+savetab([fw,pw],"w4.dat");

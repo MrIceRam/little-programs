@@ -1,0 +1,6 @@
+var ll,gid:integer;
+ll=createstringlist;
+gid=getgraphicidbyengine(getengineofblock(getobj(33)));
+addstringlist(ll,datatostr(gid),0);
+savestringlisttofile(ll,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\_sit\result.txt");
+savegraphicscreenshotall(2);

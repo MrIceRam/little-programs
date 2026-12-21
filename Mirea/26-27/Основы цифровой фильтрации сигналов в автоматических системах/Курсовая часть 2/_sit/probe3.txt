@@ -1,0 +1,12 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+bb=getobj(7);
+addstringlist(ll,datatostr(getprop(bb,"count")),0);
+addstringlist(ll,datatostr(setpropformula(bb,"count","2")),0);
+addstringlist(ll,datatostr(setpropasstring(bb,"count","2")),0);
+addstringlist(ll,datatostr(getblockportcount(bb)),0);
+addstringlist(ll,datatostr(getportpoint(getblockportid(bb,0))),0);
+addstringlist(ll,datatostr(getportpoint(getblockportid(bb,1))),0);
+savestringlisttofile(ll,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\_sit\ports3.txt");
+saveproject(pid,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\_sit\b.prt");

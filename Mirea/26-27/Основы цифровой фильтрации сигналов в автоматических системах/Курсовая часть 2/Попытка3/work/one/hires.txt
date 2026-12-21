@@ -1,0 +1,9 @@
+maximizeproject(getcurrentprojectid);
+zoomrect(-1090,-478,1090,486);
+savescreenshot("D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\pall.png",2);
+zoomrect(-1040,-478,0,56);
+savescreenshot("D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\pdir.png",2);
+zoomrect(-1040,54,0,486);
+savescreenshot("D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\pcan.png",2);
+zoomrect(0,-478,1070,486);
+savescreenshot("D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\pimp.png",2);

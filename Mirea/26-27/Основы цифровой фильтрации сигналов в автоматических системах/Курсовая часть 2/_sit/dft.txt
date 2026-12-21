@@ -1,0 +1,16 @@
+var mm:array2;
+var vals:array=500#0;
+var vv:array=51#0;
+var ph:array=51#0;
+var jj,kk:integer;
+mm=loadtab("Bilinear19_y.dat");
+for(jj=1,500) vals[jj]=mm[2,jj+500];
+tt=linspace(0,499,500);
+for(kk=0,50) begin
+ re0=sum(vals*cos(2*pi*kk*tt/500))/250;
+ im0=-sum(vals*sin(2*pi*kk*tt/500))/250;
+ vv[kk+1]=sqrt(re0*re0+im0*im0);
+ ph[kk+1]=atan2(im0,re0)*180/pi;
+end;
+ff=linspace(0,500,51);
+savetab([ff,vv,ph],"spec.dat");

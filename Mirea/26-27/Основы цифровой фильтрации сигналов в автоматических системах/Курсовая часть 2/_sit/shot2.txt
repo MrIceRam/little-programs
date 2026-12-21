@@ -1,0 +1,16 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+gg=getgraphicidbyengine(getengineofblock(getobj(7)));
+setgraphicheader(gg,"Проверка");
+setgraphicxcaption(gg,"Частота, Гц");
+setgraphicycaption(gg,0,"Амплитуда, В");
+setgraphicname(gg,0,"Вход");
+setgraphiccolor(gg,0,10376722);
+setgraphiclinewidth(gg,0,2);
+setgraphicname(gg,1,"Выход");
+setgraphiccolor(gg,1,2047669);
+setgraphiclinewidth(gg,1,2);
+
+savegraphicscreenshot(gg,2,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\_sit\try.png");
+saveproject(pid,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\_sit\finish.prt");

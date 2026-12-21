@@ -1,0 +1,3 @@
+maximizeproject(getcurrentprojectid);
+zoomrect(-1090,-478,1090,486);
+savescreenshot("D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\pnoise.png",2);

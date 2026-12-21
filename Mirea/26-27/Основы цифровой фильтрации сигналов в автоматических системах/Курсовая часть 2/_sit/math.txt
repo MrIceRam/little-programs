@@ -1,0 +1,44 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+// Аналоговая цепь и передаточные функции двух цифровых моделей
+aa=900*4900*1.59e-6*0.36e-6;
+bb0=900*1.59e-6+5800*0.36e-6;
+pp1=(-bb0+sqrt(bb0*bb0-4*aa))/(2*aa);
+pp2=(-bb0-sqrt(bb0*bb0-4*aa))/(2*aa);
+ff=linspace(0,500,501);
+ss=2i*pi*ff;
+ha=1/(1+bb0*ss+aa*ss*ss);
+
+dt=0.0005;
+rk=2/dt;
+rr1=exp(pp1*dt);
+rr2=exp(pp2*dt);
+qq=exp(-ss*dt);
+ww0=rk*(1-qq)/(1+qq);
+hb2=1/(1+bb0*ww0+aa*ww0*ww0);
+hi2=dt*(rr1-rr2)*qq/(aa*(pp1-pp2)*(1-rr1*qq)*(1-rr2*qq));
+
+dt=0.0002;
+rk=2/dt;
+rr1=exp(pp1*dt);
+rr2=exp(pp2*dt);
+qq=exp(-ss*dt);
+ww0=rk*(1-qq)/(1+qq);
+hb1=1/(1+bb0*ww0+aa*ww0*ww0);
+hi1=dt*(rr1-rr2)*qq/(aa*(pp1-pp2)*(1-rr1*qq)*(1-rr2*qq));
+// Единичный импульс в прямой форме, отклик в пересчете на секунду
+var ib:array=76#0;
+tim=linspace(0,0.015,76);
+ti=tim*1000;
+ia=(exp(pp1*tim)-exp(pp2*tim))/(aa*(pp1-pp2));
+dd=aa*rk*rk+bb0*rk+1;
+g1=(2*aa*rk*rk-2)/dd;
+g2=-(aa*rk*rk-bb0*rk+1)/dd;
+ib[1]=1/(dd*dt);
+ib[2]=2*ib[1]+g1*ib[1];
+ib[3]=ib[1]+g1*ib[2]+g2*ib[1];
+for(kk=4,76) ib[kk]=g1*ib[kk-1]+g2*ib[kk-2];
+ia2=(exp(pp1*tim)-exp(pp2*tim))/(aa*(pp1-pp2));
+savetab([ff,abs(ha),abs(hb1),abs(hi1),arg(hb1)*180/pi,arg(hi1)*180/pi],"calc.dat");
+savetab([ti,ia,ib],"imp.dat");

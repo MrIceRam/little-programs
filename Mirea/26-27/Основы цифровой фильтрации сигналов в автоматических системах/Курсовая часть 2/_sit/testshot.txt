@@ -1,0 +1,7 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+gg=getgraphicidbyengine(getengineofblock(getobj(7)));
+setgraphicname(gg,0,"АЧХ");
+setgraphicname(gg,1,"ИИХ");
+savegraphicscreenshot(gg,2,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\_sit\test.png");

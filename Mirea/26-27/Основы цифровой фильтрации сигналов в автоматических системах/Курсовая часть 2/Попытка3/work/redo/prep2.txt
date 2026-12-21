@@ -1,0 +1,69 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+bb=createblock(pid," Спектроанализатор");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(-260,-90));
+setobjpoint(bb,2,(-244,-90));
+setobjpoint(bb,3,(-260,-106));
+setobjpoint(bb,4,(-260,-70));
+bb=createblock(pid,"TSpectrumAnalyzer");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(-150,-90));
+setobjpoint(bb,2,(-134,-90));
+setobjpoint(bb,3,(-150,-106));
+setobjpoint(bb,4,(-150,-70));
+bb=createblock(pid,"dsp_SpectrumAnalyzer");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(-40,-90));
+setobjpoint(bb,2,(-24,-90));
+setobjpoint(bb,3,(-40,-106));
+setobjpoint(bb,4,(-40,-70));
+bb=createblock(pid,"Спектральная плотность");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(70,-90));
+setobjpoint(bb,2,(86,-90));
+setobjpoint(bb,3,(70,-106));
+setobjpoint(bb,4,(70,-70));
+bb=createblock(pid,"Амплитудный спектр");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(180,-90));
+setobjpoint(bb,2,(196,-90));
+setobjpoint(bb,3,(180,-106));
+setobjpoint(bb,4,(180,-70));
+bb=createblock(pid,"Усилитель");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(-190,40));
+setobjpoint(bb,2,(-174,40));
+setobjpoint(bb,3,(-190,24));
+setobjpoint(bb,4,(-190,60));
+setblocklabel(bb,"b0");
+setobjpoint(bb,2,(-190,56));setobjpoint(bb,3,(-174,40));setobjpoint(bb,4,(-234,40));
+bb=createblock(pid,"Усилитель");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(0,40));
+setobjpoint(bb,2,(16,40));
+setobjpoint(bb,3,(0,24));
+setobjpoint(bb,4,(0,60));
+rotateblockports(bb,2);
+setblocklabel(bb,"b1");
+setobjpoint(bb,2,(0,56));setobjpoint(bb,3,(16,40));setobjpoint(bb,4,(-40,40));
+bb=createblock(pid,"Усилитель");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(150,40));
+setobjpoint(bb,2,(166,40));
+setobjpoint(bb,3,(150,24));
+setobjpoint(bb,4,(150,60));
+rotateblockports(bb,2);
+setblocklabel(bb,"b2");
+setobjpoint(bb,4,(110,40));
+savestringlisttofile(ll,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\redo\made2.log");
+saveproject(pid,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\redo\probe2.prt");

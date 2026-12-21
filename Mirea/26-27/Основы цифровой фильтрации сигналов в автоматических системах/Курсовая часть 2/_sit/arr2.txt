@@ -1,0 +1,10 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+mm=loadtab("spec.dat");
+addstringlist(ll,datatostr(datatostr(mm[1])),0);
+addstringlist(ll,datatostr(setpropformula(getobj(1),"a",datatostr(mm[1]))),0);
+addstringlist(ll,datatostr(setpropformula(getobj(3),"a",datatostr(mm[2]))),0);
+addstringlist(ll,datatostr(setpropformula(getobj(5),"a",datatostr(mm[2]*0.5))),0);
+savestringlisttofile(ll,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\_sit\res1.txt");
+saveproject(pid,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\_sit\testarr.prt");

@@ -1,0 +1,67 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+bb=createblock(pid,"Сумматор");
+addstringlist(ll,datatostr(bb),0);
+setpropasstring(bb,"a","[1,1,1,-1,-1]");execpropscript(bb,"a");
+setobjpoint(bb,1,(-220,-80));
+setobjpoint(bb,2,(-204,-80));
+setobjpoint(bb,3,(-220,-130));
+setobjpoint(bb,4,(-220,-60));
+setblocklabel(bb,"Прямая форма");
+bb=createblock(pid,"Усилитель");
+addstringlist(ll,datatostr(bb),0);
+setpropasstring(bb,"a","0.265798006");
+setobjpoint(bb,1,(-110,-80));
+setobjpoint(bb,2,(-94,-80));
+setobjpoint(bb,3,(-110,-96));
+setobjpoint(bb,4,(-110,-60));
+rotateblockports(bb,2);
+setblocklabel(bb,"b0");
+bb=createblock(pid,"Запаздывание на период квантования");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(0,-80));
+setobjpoint(bb,2,(16,-80));
+setobjpoint(bb,3,(0,-96));
+setobjpoint(bb,4,(0,-60));
+rotateblockports(bb,1);
+bb=createblock(pid,"Спектроанализатор");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(120,-80));
+setobjpoint(bb,2,(136,-80));
+setobjpoint(bb,3,(120,-96));
+setobjpoint(bb,4,(120,-60));
+bb=createblock(pid,"Временной график");
+addstringlist(ll,datatostr(bb),0);
+setpropasstring(bb,"InPortCount","2");execpropscript(bb,"InPortCount");
+setobjpoint(bb,1,(-200,60));
+setobjpoint(bb,2,(-176,60));
+setobjpoint(bb,3,(-200,44));
+setobjpoint(bb,4,(-200,80));
+bb=createblock(pid,"График Y от X");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(-80,60));
+setobjpoint(bb,2,(-64,60));
+setobjpoint(bb,3,(-80,44));
+setobjpoint(bb,4,(-80,80));
+bb=createblock(pid,"Синусоида");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(20,60));
+setobjpoint(bb,2,(36,60));
+setobjpoint(bb,3,(20,44));
+setobjpoint(bb,4,(20,80));
+setblocklabel(bb,"55 Гц");
+bb=createblock(pid,"Текст");
+addstringlist(ll,datatostr(bb),0);
+
+setobjpoint(bb,1,(190,60));
+setobjpoint(bb,2,(206,60));
+setobjpoint(bb,3,(190,44));
+setobjpoint(bb,4,(190,80));
+setblocklabel(bb,"Каноническая структура ЦФ");
+savestringlisttofile(ll,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\redo\made.log");
+saveproject(pid,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\redo\probe.prt");
