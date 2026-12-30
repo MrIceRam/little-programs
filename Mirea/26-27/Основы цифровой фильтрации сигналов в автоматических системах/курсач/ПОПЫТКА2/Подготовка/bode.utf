@@ -1,0 +1,43 @@
+input rate;
+output f[561],f1[561],f2[561],f3[561],ma[561],m1[561],m2[561],m3[561];
+output fp[561],p1[561],p2[561],p3[561],pa[561],ph1[561],ph2[561],ph3[561];
+var j:integer;
+function coeff(fs,kind)
+  a=2.524284e-6;
+  b=0.003519;
+  if kind<1.5 then begin
+    s=sqrt(b*b-4*a);
+    u=exp((-b+s)/(2*a*fs));
+    v=exp((-b-s)/(2*a*fs));
+    coeff=[0,(u-v)/(fs*s),0,-u-v,u*v];
+  end else begin
+    k=2*fs;
+    if kind>2.5 then k=fs;
+    d=a*k*k+b*k+1;
+    if kind>2.5 then
+      coeff=[1/d,0,0,(-2*a*k*k-b*k)/d,a*k*k/d]
+    else
+      coeff=[1/d,2/d,1/d,(2-2*a*k*k)/d,(a*k*k-b*k+1)/d];
+  end;
+end;
+function response(c,fs,freq)
+  q=exp(-2i*pi*freq/fs);
+  response=(c[1]+c[2]*q+c[3]*q*q)/(1+c[4]*q+c[5]*q*q);
+end;
+kind=1;
+f=linspace(0,139.99,561);
+f1=f; f2=f; f3=f; fp=f; p1=f; p2=f; p3=f;
+c1=coeff(rate,kind);
+c2=coeff(2*rate,kind);
+c3=coeff(4*rate,kind);
+for(j=1,561) begin
+  w=2*pi*f[j];
+  h=1/(1-2.524284e-6*w*w+1i*0.003519*w);
+  h1=response(c1,rate,f[j]);
+  h2=response(c2,2*rate,f[j]);
+  h3=response(c3,4*rate,f[j]);
+  ma[j]=abs(h); pa[j]=arg(h)*180/pi;
+  m1[j]=abs(h1); ph1[j]=arg(h1)*180/pi;
+  m2[j]=abs(h2); ph2[j]=arg(h2)*180/pi;
+  m3[j]=abs(h3); ph3[j]=arg(h3)*180/pi;
+end;

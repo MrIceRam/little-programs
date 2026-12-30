@@ -1,0 +1,10 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+addstringlist(ll,getpropformula(getobj(1),"a"),0);
+addstringlist(ll,getpropformula(getobj(3),"a"),0);
+addstringlist(ll,getpropformula(getobj(5),"a"),0);
+addstringlist(ll,getpropformula(getobj(7),"a"),0);
+addstringlist(ll,getpropformula(getobj(19),"a"),0);
+addstringlist(ll,getpropformula(getobj(21),"a"),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\native\info.log");

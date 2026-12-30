@@ -1,0 +1,1 @@
+var pid:integer;pid=getcurrentprojectid;setpropasstring(getobj(3),"w","[565.4866776461628]");setpropasstring(getobj(48),"w","[565.4866776461628]");saveproject(pid,extractfilepath(getprojectfilename(pid))+"Test.prt");

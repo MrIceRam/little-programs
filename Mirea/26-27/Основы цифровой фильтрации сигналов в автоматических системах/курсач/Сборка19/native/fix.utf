@@ -1,0 +1,10 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+setpropformula(getobj(1),"a","[-420,-398,-375,-398,-420,-398,-375]");
+setpropformula(getobj(3),"a","[-0.06,0,0.06,0,0.06,0,-0.06]");
+setpropformula(getobj(5),"a","[-1020,-996,-972,-996,-1020,-996,-972]");
+setpropformula(getobj(7),"a","[-0.06,0,0.06,0,0.06,0,-0.06]");
+setpropformula(getobj(19),"a","[0,55.854,55.854]");
+setpropformula(getobj(21),"a","[0.707107,0.707107,0]");
+saveproject(pid,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\native\Fix.prt");

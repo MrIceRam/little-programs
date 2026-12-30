@@ -1,0 +1,1 @@
+zoomrect(-1024,-510,36,86);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\test\direct.png",2);

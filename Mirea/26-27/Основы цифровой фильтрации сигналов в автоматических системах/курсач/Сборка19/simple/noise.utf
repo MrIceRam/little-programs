@@ -1,0 +1,17 @@
+var xn:array=1401#0, yn:array=1401#0;
+nb=extractfilepath(current_project_file_name)+"..\Noise19\Bilinear19_";
+nx=loadtab(nb+"x.dat");
+ny=loadtab(nb+"y.dat");
+for(j=1,1401) begin
+  xn[j]=nx[2,j];
+  yn[j]=ny[2,j];
+end;
+avx=sum(xn)/1401;
+avy=sum(yn)/1401;
+for(j=1,1401) begin
+  xn[j]=(xn[j]-avx)*(xn[j]-avx);
+  yn[j]=(yn[j]-avy)*(yn[j]-avy);
+end;
+sigx=sqrt(sum(xn)/1401);
+sigy=sqrt(sum(yn)/1401);
+savetab([sigx,sigy,sigy/sigx],extractfilepath(current_project_file_name)+"sigmaB.dat");

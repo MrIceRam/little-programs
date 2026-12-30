@@ -1,0 +1,12 @@
+var ll,kk:integer;
+ll=createstringlist;
+var hz:carray;
+var ht:array;
+num=[0.265798006008365,0.53159601201673,0.265798006008365];
+den=[1,0.11077638915411,-0.0475843651206496];
+freqz(num,den,280,hz);
+impz(num,den,10,ht);
+ff=linspace(0,279,280);
+savetab([ff,abs(hz),arg(hz)*180/pi],"freq.dat");
+addstringlist(ll,datatostr(ht),0);
+savestringlisttofile(ll,"math.log");

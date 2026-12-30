@@ -1,0 +1,12 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;ll=createstringlist;
+gg=getgraphicidbyengine(getengineofblock(getobj(4)));
+savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\RC19\poles.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(5)));
+savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\RC19\time.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(6)));
+savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\RC19\mag.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(7)));
+savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\RC19\phase.png");
+zoomrect(-980,-490,-300,490);
+savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\RC19\all.png",2);

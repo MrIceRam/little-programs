@@ -1,0 +1,17 @@
+var gg:integer;
+gg=getgraphicidbyengine(getengineofblock(getobj(20)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast190input.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(26)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast190direct.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(44)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast190canon.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(22)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast190sxplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(25)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast190syplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(43)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast190swplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(65)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast191input.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(71)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast191direct.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(89)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast191canon.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(67)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast191sxplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(70)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast191syplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(88)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast191swplot.png");
+zoomrect(-1024,-510,36,86);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast19D.png",2);
+zoomrect(-1024,44,36,518);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast19C.png",2);
+zoomrect(0,-510,1024,510);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast19I.png",2);
+zoomrect(-1024,-510,1024,510);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Fast19all.png",2);

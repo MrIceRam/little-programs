@@ -1,0 +1,11 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;ll=createstringlist;
+bb=getobj(1);reinitlangblock(bb);
+bb=getobj(4);reinitlangblock(bb);
+bb=getobj(7);reinitlangblock(bb);
+bb=getobj(10);reinitlangblock(bb);
+bb=getobj(13);reinitlangblock(bb);
+bb=getobj(16);reinitlangblock(bb);
+bb=getobj(19);reinitlangblock(bb);
+bb=getobj(22);reinitlangblock(bb);
+saveproject(pid,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\simple\Measure19\init.prt");

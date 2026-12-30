@@ -1,0 +1,3 @@
+var gg:integer;
+gg=getgraphicidbyengine(getengineofblock(getobj(25)));
+savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\T120\tone.png");

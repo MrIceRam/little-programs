@@ -1,0 +1,14 @@
+var ll,kk:integer;
+ll=createstringlist;
+var hz:carray=280#0;
+var ht:array=10#0;
+num=[0.265798006008365,0.53159601201673,0.265798006008365];
+den=[1,0.11077638915411,-0.0475843651206496];
+var sz:integer;sz=280;freqz(num,den,sz,hz);
+sz=10;impz(num,den,sz,ht);
+ff=linspace(0,279,280);
+addstringlist(ll,datatostr(hz),0);
+addstringlist(ll,datatostr(ht),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\simple\math.log");
+
+

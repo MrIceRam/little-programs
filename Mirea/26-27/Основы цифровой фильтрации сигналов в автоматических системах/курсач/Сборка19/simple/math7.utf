@@ -1,0 +1,11 @@
+var ll,kk:integer;
+ll=createstringlist;
+num=[0.265798006008365,0.53159601201673,0.265798006008365];
+den=[1,0.11077638915411,-0.0475843651206496];
+ff=linspace(0,139.99,561);
+qq=exp(-2i*pi*ff/280);
+hh=(num[1]+num[2]*qq+num[3]*qq*qq)/(1+den[2]*qq+den[3]*qq*qq);
+savetab([ff,abs(hh),arg(hh)*180/pi],"calc7.dat");
+ht=filter(num,den,[1,0,0,0,0,0,0,0,0,0]);
+addstringlist(ll,datatostr(ht),0);
+savestringlisttofile(ll,"math7.log");

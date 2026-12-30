@@ -1,0 +1,9 @@
+var bb,ll,jj:integer;
+ll=createstringlist;
+for(jj=1,130) begin
+ bb=getobj(jj);
+ if bb>0 then begin
+ addstringlist(ll,datatostr(jj)+" "+getobjclassname(bb)+" "+getpropasstring(bb,"w"),0);
+ end;
+end;
+savestringlisttofile(ll,"inspect.log");

@@ -1,0 +1,9 @@
+var pid,bb:integer;
+pid=getcurrentprojectid;
+bb=createblock(pid,"Синусоида");
+bb=createblock(pid,"Нормальный шум");
+bb=createblock(pid,"Запаздывание на период квантования");
+bb=createblock(pid,"Спектральная плотность");
+saveproject(pid,"FOLDER\part.prt");
+bb=createblock(pid,"Дискретная передаточная ф-я обратного аргумента");
+saveproject(pid,"FOLDER\full.prt");

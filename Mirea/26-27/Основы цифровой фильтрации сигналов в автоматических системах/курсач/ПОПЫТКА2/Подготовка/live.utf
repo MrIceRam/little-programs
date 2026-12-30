@@ -1,0 +1,13 @@
+var bb,pid:integer;
+pid=getcurrentprojectid;
+bb=getobj(1);setobjpoint(bb,1,(2000,500));setobjpoint(bb,4,(2000,545));setblocklabel(bb,"Синусоида"+chr(13)+chr(10)+"Амплитуда, В     "+getpropasstring(bb,"a")+chr(13)+chr(10)+"Частота, рад/с     "+getpropasstring(bb,"w")+chr(13)+chr(10)+"Начальная фаза, рад     "+getpropasstring(bb,"f"));
+zoomrect(1700,424,2300,663);savescreenshot("FOLDER\sin.png",2);
+bb=getobj(2);setobjpoint(bb,1,(2000,1000));setobjpoint(bb,4,(2000,1045));setblocklabel(bb,"Нормальный шум"+chr(13)+chr(10)+"Математическое ожидание, В     "+getpropasstring(bb,"m")+chr(13)+chr(10)+"Среднеквадратическое отклонение, В     "+getpropasstring(bb,"d")+chr(13)+chr(10)+"Период квантования, с     "+getpropasstring(bb,"qt"));
+zoomrect(1700,924,2300,1163);savescreenshot("FOLDER\noise.png",2);
+bb=getobj(4);setobjpoint(bb,1,(2000,2000));setobjpoint(bb,4,(2000,2045));setblocklabel(bb,"Запаздывание на период квантования"+chr(13)+chr(10)+"Период квантования, с     "+getpropasstring(bb,"tau")+chr(13)+chr(10)+"Начальное значение выхода     "+getpropasstring(bb,"y0")+chr(13)+chr(10)+"Инициализация по входам     "+getpropasstring(bb,"init_by_inputs")+chr(13)+chr(10)+"Начальное состояние     "+getpropasstring(bb,"u0"));
+zoomrect(1700,1924,2300,2163);savescreenshot("FOLDER\delay.png",2);
+bb=getobj(45);setobjpoint(bb,1,(2000,22500));setobjpoint(bb,4,(2000,22545));setblocklabel(bb,"Дискретная передаточная функция"+chr(13)+chr(10)+"Числитель     "+getpropasstring(bb,"b")+chr(13)+chr(10)+"Знаменатель     "+getpropasstring(bb,"a")+chr(13)+chr(10)+"Начальные условия     "+getpropasstring(bb,"y0")+chr(13)+chr(10)+"Период квантования, с     "+getpropasstring(bb,"tau"));
+zoomrect(1700,22424,2300,22663);savescreenshot("FOLDER\filter.png",2);
+bb=getobj(20);setobjpoint(bb,1,(2000,10000));setobjpoint(bb,4,(2000,10045));setblocklabel(bb,"Спектральная плотность"+chr(13)+chr(10)+"Размер серии     "+getpropasstring(bb,"size")+chr(13)+chr(10)+"Период квантования, с     "+getpropasstring(bb,"tau")+chr(13)+chr(10)+"Удалять линейный тренд     "+getpropasstring(bb,"deltrend"));
+zoomrect(1700,9924,2300,10163);savescreenshot("FOLDER\spec.png",2);
+

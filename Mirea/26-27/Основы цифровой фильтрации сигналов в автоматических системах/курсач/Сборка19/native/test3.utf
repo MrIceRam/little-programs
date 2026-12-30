@@ -1,0 +1,9 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+gg=getgraphicidbyengine(getengineofblock(getobj(9)));
+savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\native\p2.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(14)));
+savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\native\time.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(23)));
+savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\native\m2.png");

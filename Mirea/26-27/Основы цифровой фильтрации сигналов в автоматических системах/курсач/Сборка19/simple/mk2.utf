@@ -1,0 +1,4 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;ll=createstringlist;
+bb=createblock(pid,"Язык программирования");
+saveproject(pid,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\simple\block.prt");

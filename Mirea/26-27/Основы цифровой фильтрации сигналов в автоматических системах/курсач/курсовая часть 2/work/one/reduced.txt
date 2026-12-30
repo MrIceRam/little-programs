@@ -1,0 +1,1 @@
+kk=getsubmodelid(getobj(2));gg=getgraphicidbyengine(getengineofblock(getobj(kk,7)));savegraphicscreenshot(gg,2,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\quadchart.png");

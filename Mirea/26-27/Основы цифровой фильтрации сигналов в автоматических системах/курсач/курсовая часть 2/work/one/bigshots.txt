@@ -1,0 +1,9 @@
+setformsize(2120,1340);
+zoomrect(-1090,-478,1090,486);
+savescreenshot("D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\bigall.png",2);
+zoomrect(-1040,-478,0,56);
+savescreenshot("D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\bigdir.png",2);
+zoomrect(-1040,54,0,486);
+savescreenshot("D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\bigcan.png",2);
+zoomrect(0,-478,1070,486);
+savescreenshot("D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\bigimp.png",2);

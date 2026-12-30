@@ -1,0 +1,9 @@
+var bb,ll,pid:integer;
+pid=getcurrentprojectid;ll=createstringlist;
+addstringlist(ll,getpropasstring(getobj(2),"qt"),0);
+addstringlist(ll,getpropasstring(getobj(2),"d"),0);
+addstringlist(ll,getpropasstring(getobj(45),"b"),0);
+addstringlist(ll,getpropasstring(getobj(45),"a"),0);
+addstringlist(ll,getpropasstring(getobj(20),"size"),0);
+addstringlist(ll,getpropasstring(getobj(4),"init_by_inputs"),0);
+savestringlisttofile(ll,"FOLDER\list.log");

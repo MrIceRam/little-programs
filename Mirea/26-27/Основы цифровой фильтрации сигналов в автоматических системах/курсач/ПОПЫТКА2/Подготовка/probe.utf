@@ -1,0 +1,33 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;ll=createstringlist;
+bb=createblock(pid,"Синусоида");
+addstringlist(ll,datatostr(bb),0);
+addstringlist(ll,getobjclassname(bb),0);
+for(jj=0,getobjpropcount(bb)-1) begin
+ww=getobjpropdataid(bb,jj);addstringlist(ll,getdataname(ww),0);
+end; savestringlisttofile(ll,extractfilepath(getprojectfilename(pid))+"props.log");
+bb=createblock(pid,"Нормальный шум");
+addstringlist(ll,datatostr(bb),0);
+addstringlist(ll,getobjclassname(bb),0);
+for(jj=0,getobjpropcount(bb)-1) begin
+ww=getobjpropdataid(bb,jj);addstringlist(ll,getdataname(ww),0);
+end; savestringlisttofile(ll,extractfilepath(getprojectfilename(pid))+"props.log");
+bb=createblock(pid,"Запаздывание на период квантования");
+addstringlist(ll,datatostr(bb),0);
+addstringlist(ll,getobjclassname(bb),0);
+for(jj=0,getobjpropcount(bb)-1) begin
+ww=getobjpropdataid(bb,jj);addstringlist(ll,getdataname(ww),0);
+end; savestringlisttofile(ll,extractfilepath(getprojectfilename(pid))+"props.log");
+bb=createblock(pid,"Спектральная плотность");
+addstringlist(ll,datatostr(bb),0);
+addstringlist(ll,getobjclassname(bb),0);
+for(jj=0,getobjpropcount(bb)-1) begin
+ww=getobjpropdataid(bb,jj);addstringlist(ll,getdataname(ww),0);
+end; savestringlisttofile(ll,extractfilepath(getprojectfilename(pid))+"props.log");
+bb=createblock(pid,"Дискретная передаточная ф-я обратного аргумента");
+addstringlist(ll,datatostr(bb),0);
+addstringlist(ll,getobjclassname(bb),0);
+for(jj=0,getobjpropcount(bb)-1) begin
+ww=getobjpropdataid(bb,jj);addstringlist(ll,getdataname(ww),0);
+end; savestringlisttofile(ll,extractfilepath(getprojectfilename(pid))+"props.log");
+savestringlisttofile(ll,extractfilepath(getprojectfilename(pid))+"props.log");

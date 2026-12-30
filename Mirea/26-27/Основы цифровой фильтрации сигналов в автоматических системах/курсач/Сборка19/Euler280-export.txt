@@ -1,0 +1,17 @@
+var gg:integer;
+gg=getgraphicidbyengine(getengineofblock(getobj(20)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2800input.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(26)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2800direct.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(44)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2800canon.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(22)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2800sxplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(25)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2800syplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(43)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2800swplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(65)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2801input.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(71)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2801direct.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(89)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2801canon.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(67)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2801sxplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(70)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2801syplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(88)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler2801swplot.png");
+zoomrect(-1024,-510,36,86);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler280D.png",2);
+zoomrect(-1024,44,36,518);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler280C.png",2);
+zoomrect(0,-510,1024,510);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler280I.png",2);
+zoomrect(-1024,-510,1024,510);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Euler280all.png",2);

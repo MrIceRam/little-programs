@@ -1,0 +1,4 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;ll=createstringlist;
+bb=getobj(3);reinitlangblock(bb);
+saveproject(pid,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\RC19\init.prt");

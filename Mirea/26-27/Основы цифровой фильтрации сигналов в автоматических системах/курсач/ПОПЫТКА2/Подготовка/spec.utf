@@ -1,0 +1,30 @@
+output fx[141],ax[141],fy[141],ay[141],fw[141],aw[141];
+var k,j:integer;
+var x:array=280#0, y:array=280#0, z:array=280#0;
+var shift:array=141#0;
+fs=280;
+base=extractfilepath(current_project_file_name)+"..\Main19\Bilinear19_";
+mx=loadtab(base+"x.dat");
+my=loadtab(base+"y.dat");
+mz=loadtab(base+"w.dat");
+for(j=1,fs) begin
+  x[j]=mx[2,4*fs+j];
+  y[j]=my[2,4*fs+j];
+  z[j]=mz[2,4*fs+j];
+end;
+n=linspace(0,fs-1,fs);
+fx=linspace(0,140,141); fy=fx; fw=fx;
+for(k=0,140) begin
+  cs=cos(2*pi*k*n/fs);
+  sn=sin(2*pi*k*n/fs);
+  xx=sum(x*cs)-1i*sum(x*sn);
+  yy=sum(y*cs)-1i*sum(y*sn);
+  zz=sum(z*cs)-1i*sum(z*sn);
+  scale=2/fs;
+  if (k<0.5) or (k>fs/2-0.5) then scale=1/fs;
+  ax[k+1]=scale*abs(xx);
+  ay[k+1]=scale*abs(yy);
+  aw[k+1]=scale*abs(zz);
+  shift[k+1]=arg(yy*conj(xx))*180/pi;
+end;
+savetab([fx,ax,ay,aw,shift],extractfilepath(current_project_file_name)+"B280.dat");

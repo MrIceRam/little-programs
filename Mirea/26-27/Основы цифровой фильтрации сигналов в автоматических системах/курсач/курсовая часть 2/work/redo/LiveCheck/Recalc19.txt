@@ -1,0 +1,281 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+// Аналоговая цепь и передаточные функции двух цифровых моделей
+aa=900*4900*1.59e-6*0.36e-6;
+bb0=900*1.59e-6+5800*0.36e-6;
+pp1=(-bb0+sqrt(bb0*bb0-4*aa))/(2*aa);
+pp2=(-bb0-sqrt(bb0*bb0-4*aa))/(2*aa);
+ff=linspace(0,139.99,561);
+var ma:array=561#0;
+var pa:array=561#0;
+var mb1:array=561#0;
+var pb1:array=561#0;
+var mi1:array=561#0;
+var fi1:array=561#0;
+var mb2:array=561#0;
+var pb2:array=561#0;
+var mi2:array=561#0;
+var fi2:array=561#0;
+for(jj=1,561) begin
+fr=2*pi*ff[jj];
+ar0=1-aa*fr*fr;
+ai0=bb0*fr;
+ma[jj]=1/sqrt(ar0*ar0+ai0*ai0);
+pa[jj]=-atan2(ai0,ar0)*180/pi;
+
+dt=1/560;
+rk=2/dt;
+rr1=exp(pp1*dt);
+rr2=exp(pp2*dt);
+ww0=rk*tg(pi*ff[jj]*dt);
+br=1-aa*ww0*ww0;
+bi=bb0*ww0;
+mb2[jj]=1/sqrt(br*br+bi*bi);
+pb2[jj]=-atan2(bi,br)*180/pi;
+ir=(1+rr1*rr2)*cos(2*pi*ff[jj]*dt)-rr1-rr2;
+iy=(1-rr1*rr2)*sin(2*pi*ff[jj]*dt);
+mi2[jj]=dt*(rr1-rr2)/(aa*(pp1-pp2)*sqrt(ir*ir+iy*iy));
+fi2[jj]=-atan2(iy,ir)*180/pi;
+
+dt=1/280;
+rk=2/dt;
+rr1=exp(pp1*dt);
+rr2=exp(pp2*dt);
+ww0=rk*tg(pi*ff[jj]*dt);
+br=1-aa*ww0*ww0;
+bi=bb0*ww0;
+mb1[jj]=1/sqrt(br*br+bi*bi);
+pb1[jj]=-atan2(bi,br)*180/pi;
+ir=(1+rr1*rr2)*cos(2*pi*ff[jj]*dt)-rr1-rr2;
+iy=(1-rr1*rr2)*sin(2*pi*ff[jj]*dt);
+mi1[jj]=dt*(rr1-rr2)/(aa*(pp1-pp2)*sqrt(ir*ir+iy*iy));
+fi1[jj]=-atan2(iy,ir)*180/pi;
+end;
+// Единичный импульс в прямой форме, отклик в пересчете на секунду
+var ib:array=9#0;
+tim=linspace(0,8/280,9);
+ti=tim*1000;
+ia=(exp(pp1*tim)-exp(pp2*tim))/(aa*(pp1-pp2));
+dd=aa*rk*rk+bb0*rk+1;
+g1=(2*aa*rk*rk-2)/dd;
+g2=-(aa*rk*rk-bb0*rk+1)/dd;
+ib[1]=1/(dd*dt);
+ib[2]=2*ib[1]+g1*ib[1];
+ib[3]=ib[1]+g1*ib[2]+g2*ib[1];
+for(kk=4,9) ib[kk]=g1*ib[kk-1]+g2*ib[kk-2];
+ia2=(exp(pp1*tim)-exp(pp2*tim))/(aa*(pp1-pp2));
+savetab([ff,ma,mb1,mi1,pb1,fi1,mb2,mi2,pb2,fi2],"Control.dat");
+var mm:array2;
+var vals:array=280#0;
+var vv:array=141#0;
+var ph:array=141#0;
+var vi:array=57#0;
+tt=linspace(0,279,280);
+fspec=linspace(0,140,141);
+tm=linspace(4,4.2,57);
+
+// Спектр Bilinear19_x, отсчеты 1120..1399
+mm=loadtab("Bilinear19_x.dat");
+for(jj=1,280) vals[jj]=mm[2,jj+1120];
+for(kk=0,140) begin
+ re0=sum(vals*cos(2*pi*kk*tt/280))/140;
+ im0=-sum(vals*sin(2*pi*kk*tt/280))/140;
+ vv[kk+1]=sqrt(re0*re0+im0*im0);
+ ph[kk+1]=atan2(im0,re0)*180/pi;
+end;
+vv[1]=vv[1]/2;
+vv[141]=vv[141]/2;
+spec0=vv;
+for(jj=1,57) vi[jj]=vals[jj];
+sig0=vi;
+savetab([fspec,vv,ph],"spec0.dat");
+
+// Спектр Bilinear19_y, отсчеты 1120..1399
+mm=loadtab("Bilinear19_y.dat");
+for(jj=1,280) vals[jj]=mm[2,jj+1120];
+for(kk=0,140) begin
+ re0=sum(vals*cos(2*pi*kk*tt/280))/140;
+ im0=-sum(vals*sin(2*pi*kk*tt/280))/140;
+ vv[kk+1]=sqrt(re0*re0+im0*im0);
+ ph[kk+1]=atan2(im0,re0)*180/pi;
+end;
+vv[1]=vv[1]/2;
+vv[141]=vv[141]/2;
+spec1=vv;
+for(jj=1,57) vi[jj]=vals[jj];
+sig1=vi;
+savetab([fspec,vv,ph],"spec1.dat");
+
+// Спектр Bilinear19_w, отсчеты 1120..1399
+mm=loadtab("Bilinear19_w.dat");
+for(jj=1,280) vals[jj]=mm[2,jj+1120];
+for(kk=0,140) begin
+ re0=sum(vals*cos(2*pi*kk*tt/280))/140;
+ im0=-sum(vals*sin(2*pi*kk*tt/280))/140;
+ vv[kk+1]=sqrt(re0*re0+im0*im0);
+ ph[kk+1]=atan2(im0,re0)*180/pi;
+end;
+vv[1]=vv[1]/2;
+vv[141]=vv[141]/2;
+spec2=vv;
+for(jj=1,57) vi[jj]=vals[jj];
+sig2=vi;
+savetab([fspec,vv,ph],"spec2.dat");
+
+// Спектр Impulse19_y, отсчеты 1120..1399
+mm=loadtab("Impulse19_y.dat");
+for(jj=1,280) vals[jj]=mm[2,jj+1120];
+for(kk=0,140) begin
+ re0=sum(vals*cos(2*pi*kk*tt/280))/140;
+ im0=-sum(vals*sin(2*pi*kk*tt/280))/140;
+ vv[kk+1]=sqrt(re0*re0+im0*im0);
+ ph[kk+1]=atan2(im0,re0)*180/pi;
+end;
+vv[1]=vv[1]/2;
+vv[141]=vv[141]/2;
+spec3=vv;
+for(jj=1,57) vi[jj]=vals[jj];
+sig3=vi;
+savetab([fspec,vv,ph],"spec3.dat");
+
+// Спектр Impulse19_w, отсчеты 1120..1399
+mm=loadtab("Impulse19_w.dat");
+for(jj=1,280) vals[jj]=mm[2,jj+1120];
+for(kk=0,140) begin
+ re0=sum(vals*cos(2*pi*kk*tt/280))/140;
+ im0=-sum(vals*sin(2*pi*kk*tt/280))/140;
+ vv[kk+1]=sqrt(re0*re0+im0*im0);
+ ph[kk+1]=atan2(im0,re0)*180/pi;
+end;
+vv[1]=vv[1]/2;
+vv[141]=vv[141]/2;
+spec4=vv;
+for(jj=1,57) vi[jj]=vals[jj];
+sig4=vi;
+savetab([fspec,vv,ph],"spec4.dat");
+var seg:array=256#0;
+var pw:array=129#0;
+fw=linspace(0,140,129);
+var wnd:array=256#0;
+for(jj=1,256) wnd[jj]=0.5-0.5*cos(2*pi*(jj-1)/256);
+
+// Оценка Уэлча, окно Ханна 256, сдвиг 128
+mm=loadtab("Noise19\Bilinear19_x.dat");
+pw=129#0;
+for(kk=0,8) begin
+ for(jj=1,256) seg[jj]=mm[2,kk*128+jj];
+ avg0=sum(seg)/256;
+ for(jj=1,256) seg[jj]=(seg[jj]-avg0)*wnd[jj];
+ zz0=fft(seg);
+ sp0=abs(zz0);
+ for(jj=1,129) pw[jj]=pw[jj]+sp0[jj]*sp0[jj];
+end;
+pw[1]=pw[1]/2;
+pw[129]=pw[129]/2;
+for(jj=1,129) pw[jj]=10*ln(2*pw[jj]/(9*280*sum(wnd*wnd)))/ln(10);
+noise0=pw;
+savetab([fw,pw],"noise0.dat");
+
+// Оценка Уэлча, окно Ханна 256, сдвиг 128
+mm=loadtab("Noise19\Bilinear19_y.dat");
+pw=129#0;
+for(kk=0,8) begin
+ for(jj=1,256) seg[jj]=mm[2,kk*128+jj];
+ avg0=sum(seg)/256;
+ for(jj=1,256) seg[jj]=(seg[jj]-avg0)*wnd[jj];
+ zz0=fft(seg);
+ sp0=abs(zz0);
+ for(jj=1,129) pw[jj]=pw[jj]+sp0[jj]*sp0[jj];
+end;
+pw[1]=pw[1]/2;
+pw[129]=pw[129]/2;
+for(jj=1,129) pw[jj]=10*ln(2*pw[jj]/(9*280*sum(wnd*wnd)))/ln(10);
+noise1=pw;
+savetab([fw,pw],"noise1.dat");
+
+// Оценка Уэлча, окно Ханна 256, сдвиг 128
+mm=loadtab("Noise19\Impulse19_x.dat");
+pw=129#0;
+for(kk=0,8) begin
+ for(jj=1,256) seg[jj]=mm[2,kk*128+jj];
+ avg0=sum(seg)/256;
+ for(jj=1,256) seg[jj]=(seg[jj]-avg0)*wnd[jj];
+ zz0=fft(seg);
+ sp0=abs(zz0);
+ for(jj=1,129) pw[jj]=pw[jj]+sp0[jj]*sp0[jj];
+end;
+pw[1]=pw[1]/2;
+pw[129]=pw[129]/2;
+for(jj=1,129) pw[jj]=10*ln(2*pw[jj]/(9*280*sum(wnd*wnd)))/ln(10);
+noise2=pw;
+savetab([fw,pw],"noise2.dat");
+
+// Оценка Уэлча, окно Ханна 256, сдвиг 128
+mm=loadtab("Noise19\Impulse19_y.dat");
+pw=129#0;
+for(kk=0,8) begin
+ for(jj=1,256) seg[jj]=mm[2,kk*128+jj];
+ avg0=sum(seg)/256;
+ for(jj=1,256) seg[jj]=(seg[jj]-avg0)*wnd[jj];
+ zz0=fft(seg);
+ sp0=abs(zz0);
+ for(jj=1,129) pw[jj]=pw[jj]+sp0[jj]*sp0[jj];
+end;
+pw[1]=pw[1]/2;
+pw[129]=pw[129]/2;
+for(jj=1,129) pw[jj]=10*ln(2*pw[jj]/(9*280*sum(wnd*wnd)))/ln(10);
+noise3=pw;
+savetab([fw,pw],"noise3.dat");
+setpropformula(getobj(1),"a",datatostr(ff));
+setpropformula(getobj(3),"a",datatostr(ma));
+setpropformula(getobj(5),"a",datatostr(mb1));
+setpropformula(getobj(8),"a",datatostr(ff));
+setpropformula(getobj(10),"a",datatostr(pa));
+setpropformula(getobj(12),"a",datatostr(pb1));
+setpropformula(getobj(15),"a",datatostr(ti));
+setpropformula(getobj(17),"a",datatostr(ia));
+setpropformula(getobj(19),"a",datatostr(ib));
+setpropformula(getobj(22),"a",datatostr(tm));
+setpropformula(getobj(24),"a",datatostr(sig0));
+setpropformula(getobj(26),"a",datatostr(sig1));
+setpropformula(getobj(29),"a",datatostr(tm));
+setpropformula(getobj(31),"a",datatostr(sig0));
+setpropformula(getobj(33),"a",datatostr(sig2));
+setpropformula(getobj(36),"a",datatostr(tm));
+setpropformula(getobj(38),"a",datatostr(sig0));
+setpropformula(getobj(40),"a",datatostr(sig3));
+setpropformula(getobj(43),"a",datatostr(fspec));
+setpropformula(getobj(45),"a",datatostr(spec0));
+setpropformula(getobj(48),"a",datatostr(fspec));
+setpropformula(getobj(50),"a",datatostr(spec1));
+setpropformula(getobj(53),"a",datatostr(fspec));
+setpropformula(getobj(55),"a",datatostr(spec2));
+setpropformula(getobj(58),"a",datatostr(ff));
+setpropformula(getobj(60),"a",datatostr(mb1));
+setpropformula(getobj(62),"a",datatostr(mi1));
+setpropformula(getobj(65),"a",datatostr(ff));
+setpropformula(getobj(67),"a",datatostr(pb1));
+setpropformula(getobj(69),"a",datatostr(fi1));
+setpropformula(getobj(72),"a",datatostr(fspec));
+setpropformula(getobj(74),"a",datatostr(spec3));
+setpropformula(getobj(76),"a",datatostr(spec4));
+setpropformula(getobj(79),"a",datatostr(ff));
+setpropformula(getobj(81),"a",datatostr(mb1));
+setpropformula(getobj(83),"a",datatostr(mb2));
+setpropformula(getobj(86),"a",datatostr(ff));
+setpropformula(getobj(88),"a",datatostr(pb1));
+setpropformula(getobj(90),"a",datatostr(pb2));
+setpropformula(getobj(93),"a",datatostr(ff));
+setpropformula(getobj(95),"a",datatostr(mi1));
+setpropformula(getobj(97),"a",datatostr(mi2));
+setpropformula(getobj(100),"a",datatostr(ff));
+setpropformula(getobj(102),"a",datatostr(fi1));
+setpropformula(getobj(104),"a",datatostr(fi2));
+setpropformula(getobj(107),"a",datatostr(fw));
+setpropformula(getobj(109),"a",datatostr(noise0));
+setpropformula(getobj(111),"a",datatostr(noise1));
+setpropformula(getobj(114),"a",datatostr(fw));
+setpropformula(getobj(116),"a",datatostr(noise2));
+setpropformula(getobj(118),"a",datatostr(noise3));
+saveproject(pid,extractfilepath(getprojectfilename(pid))+"Updated19.prt");

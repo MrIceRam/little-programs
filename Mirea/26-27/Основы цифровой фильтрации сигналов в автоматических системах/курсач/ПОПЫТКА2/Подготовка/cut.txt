@@ -1,0 +1,5 @@
+var gg:integer;
+gg=getgraphicidbyengine(getengineofblock(getobj(6)));
+setgraphicxauto(gg,0);setgraphicxscales(gg,0+110i);
+setgraphicyauto(gg,0,0);setgraphicyscales(gg,0,0+1.05i);
+savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\cutRC.png");

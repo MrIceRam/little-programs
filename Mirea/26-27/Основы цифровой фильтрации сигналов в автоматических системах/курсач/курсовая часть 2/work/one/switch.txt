@@ -1,0 +1,1 @@
+setpropasstring(getobj(6),"position","1");setpropasstring(getobj(57),"position","1");saveproject(getcurrentprojectid,"D:\it\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\Курсовая часть 2\Попытка3\work\one\ModeNoise.prt");

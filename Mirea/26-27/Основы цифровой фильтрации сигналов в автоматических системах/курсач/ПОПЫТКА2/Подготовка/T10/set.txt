@@ -1,0 +1,7 @@
+var pid,gg:integer;
+pid=getcurrentprojectid;
+setpropasstring(getobj(2),"d","0");
+gg=getgraphicidbyengine(getengineofblock(getobj(25)));
+setgraphicheader(gg,"Без шума. 10 Гц");
+setgraphicxauto(gg,0);setgraphicxscales(gg,4+4.23i);
+saveproject(pid,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\T10\Tone10.prt");

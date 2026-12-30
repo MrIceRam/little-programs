@@ -1,0 +1,4 @@
+function response(c,fs,freq)
+  q=exp(-2i*pi*freq/fs);
+  response=(c[1]+c[2]*q+c[3]*q*q)/(1+c[4]*q+c[5]*q*q);
+end;

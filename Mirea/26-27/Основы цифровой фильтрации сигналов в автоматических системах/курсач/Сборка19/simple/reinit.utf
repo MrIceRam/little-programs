@@ -1,0 +1,5 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;ll=createstringlist;
+bb=getobj(1);reinitlangblock(bb);addstringlist(ll,datatostr(getblockportcount(bb)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\simple\props.log");
+saveproject(pid,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\simple\test2.prt");

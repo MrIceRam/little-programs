@@ -1,0 +1,5 @@
+var gg:integer;
+gg=getgraphicidbyengine(getengineofblock(getobj(6)));
+setgraphicxauto(gg,0);setgraphicxscales(gg,0+110i);
+setgraphicyauto(gg,0,0);setgraphicyscales(gg,0,0+1.05i);
+savegraphicscreenshot(gg,2,"FOLDER\cutRC.png");

@@ -1,0 +1,1 @@
+setpropasstring(getobj(1),"w","[251.32741228718345]");setblocklabel(getobj(1),"40 √ц");saveproject(getcurrentprojectid,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\test\Changed.prt");

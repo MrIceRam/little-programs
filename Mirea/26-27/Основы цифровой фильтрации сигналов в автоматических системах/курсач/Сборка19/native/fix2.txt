@@ -1,0 +1,11 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+setpropformula(getobj(1),"a","[-421.533165,-397.533165,-373.533165,-397.533165,-421.533165,-397.533165,-373.533165]");
+setpropformula(getobj(3),"a","[-0.06,0,0.06,0,0.06,0,-0.06]");
+setpropformula(getobj(5),"a","[-1020.525507,-996.525507,-972.525507,-996.525507,-1020.525507,-996.525507,-972.525507]");
+setpropformula(getobj(7),"a","[-0.06,0,0.06,0,0.06,0,-0.06]");
+setpropformula(getobj(19),"a","[0,55.854,55.854]");
+setpropformula(getobj(21),"a","[0.707107,0.707107,0]");
+saveproject(pid,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\native\Fix.prt");
+

@@ -1,0 +1,36 @@
+input rate;
+output tm[441],ts[75],ha[441],hs[75];
+var j:integer, pulse:array=25#0;
+function coeff(fs,kind)
+  a=2.524284e-6;
+  b=0.003519;
+  if kind<1.5 then begin
+    s=sqrt(b*b-4*a);
+    u=exp((-b+s)/(2*a*fs));
+    v=exp((-b-s)/(2*a*fs));
+    coeff=[0,(u-v)/(fs*s),0,-u-v,u*v];
+  end else begin
+    k=2*fs;
+    if kind>2.5 then k=fs;
+    d=a*k*k+b*k+1;
+    if kind>2.5 then
+      coeff=[1/d,0,0,(-2*a*k*k-b*k)/d,a*k*k/d]
+    else
+      coeff=[1/d,2/d,1/d,(2-2*a*k*k)/d,(a*k*k-b*k+1)/d];
+  end;
+end;
+kind=1;
+c=coeff(rate,kind);
+pulse[1]=1;
+hd=filter([c[1],c[2],c[3]],[1,c[4],c[5]],pulse);
+tm=linspace(0,22,441);
+a=2.524284e-6; b=0.003519;
+s=sqrt(b*b-4*a);
+p1=(-b+s)/(2*a); p2=(-b-s)/(2*a);
+ha=(exp(p1*tm/1000)-exp(p2*tm/1000))/s;
+for(j=1,25) begin
+  ts[3*j-2]=(j-1)*1000/rate;
+  ts[3*j-1]=ts[3*j-2];
+  ts[3*j]=ts[3*j-2];
+  hs[3*j-1]=hd[j]*rate;
+end;

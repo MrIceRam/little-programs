@@ -1,0 +1,714 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;
+ll=createstringlist;
+// ѕараметры аналогового прототипа
+aa=900*4900*1.59e-6*0.36e-6;
+bb0=900*1.59e-6+5800*0.36e-6;
+pp1=(-bb0+sqrt(bb0*bb0-4*aa))/(2*aa);
+pp2=(-bb0-sqrt(bb0*bb0-4*aa))/(2*aa);
+xp1=[pp1-24,pp1+0,pp1+24,pp1+0,pp1-24,pp1+0,pp1+24];
+  xp2=[pp2-24,pp2+0,pp2+24,pp2+0,pp2-24,pp2+0,pp2+24];
+  yp=[-0.06,0,0.06,0,0.06,0,-0.06];
+tm=linspace(0,22,441);ha=(exp(pp1*tm/1000)-exp(pp2*tm/1000))/(aa*(pp1-pp2));
+fa=linspace(0,350,701);
+var am:array=701#0;
+var ap:array=701#0;
+for(jj=1,701) begin
+  fr=2*pi*fa[jj];ar0=1-aa*fr*fr;ai0=bb0*fr;
+  am[jj]=1/sqrt(ar0*ar0+ai0*ai0);ap[jj]=-atan2(ai0,ar0)*180/pi;
+end;
+ff=linspace(0,139.99,561);
+var hm:array=561#0;
+var hp:array=561#0;
+for(jj=1,561) begin
+  fr=2*pi*ff[jj];ar0=1-aa*fr*fr;ai0=bb0*fr;
+  hm[jj]=1/sqrt(ar0*ar0+ai0*ai0);hp[jj]=-atan2(ai0,ar0)*180/pi;
+end;
+cx0=bb0*bb0-2*aa;fcana=sqrt((sqrt(cx0*cx0+4*aa*aa)-cx0)/(2*aa*aa))/(2*pi);
+fxcut=[0,fcana,fcana];lev=[1/sqrt(2),1/sqrt(2),0];
+  savetab([xp1,xp2,yp],extractfilepath(getprojectfilename(pid))+"marks.dat");
+savetab([fa,am,ap],extractfilepath(getprojectfilename(pid))+"analog.dat");
+var mm:array2;
+var ktv:array=141#0;
+var dtv:array=141#0;
+ffb=linspace(0,140,141);
+// Bilinear 280 √ц
+dt=1/280;
+rk=2/dt;dd=aa*rk*rk+bb0*rk+1;c0=1/dd;c1=2/dd;c2=c0;d1=(2-2*aa*rk*rk)/dd;
+  d2=(aa*rk*rk-bb0*rk+1)/dd;
+var bm280:array=561#0;
+var bp280:array=561#0;
+for(jj=1,561) begin
+  th0=2*pi*ff[jj]*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  bm280[jj]=mag0;bp280[jj]=pha0;
+end;
+lo0=0;hi0=0.5/dt;dc0=(c0+c1+c2)/(1+d1+d2);
+for(jj=1,45) begin
+  fc0=(lo0+hi0)/2;th0=2*pi*fc0*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  pick0=(1+sign(mag0-dc0/sqrt(2)))/2;lo0=pick0*fc0+(1-pick0)*lo0;
+  hi0=(1-pick0)*fc0+pick0*hi0;
+end;
+zr0=(-d1+sqrt(d1*d1-4*d2))/2;zr1=-d1-zr0;
+ccb280=[c0,c1,c2,d1,d2,zr0,zr1,dc0,fc0];
+var st280:array=21#0;
+var bs280:array=21#0;
+aold=0;aold2=0;taps=[c0,c1,c2,0];
+for(jj=1,7) begin
+  uimp=taps[min(jj,4)];
+  resp0=uimp/dt-d1*aold-d2*aold2;aold2=aold;aold=resp0;
+  bs280[3*jj-1]=resp0;
+  st280[3*jj-2]=(jj-1)*1000*dt;st280[3*jj-1]=(jj-1)*1000*dt;
+  st280[3*jj]=(jj-1)*1000*dt;
+end;
+var vals280:array=280#0;
+tt280=linspace(0,279,280);
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Main19\Bilinear19_x.dat");
+for(jj=1,280) vals280[jj]=mm[2,jj+1120];
+var sxb280:array=141#0;
+var phixb280:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals280*cos(2*pi*kk*tt280/280))/140;
+  im0=-sum(vals280*sin(2*pi*kk*tt280/280))/140;
+  sxb280[kk+1]=sqrt(re0*re0+im0*im0);phixb280[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sxb280[1]=sxb280[1]/2;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Main19\Bilinear19_y.dat");
+for(jj=1,280) vals280[jj]=mm[2,jj+1120];
+var sp280:array=141#0;
+var phiyb280:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals280*cos(2*pi*kk*tt280/280))/140;
+  im0=-sum(vals280*sin(2*pi*kk*tt280/280))/140;
+  sp280[kk+1]=sqrt(re0*re0+im0*im0);phiyb280[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sp280[1]=sp280[1]/2;
+var mtb280:array=141#0;
+var ptb280:array=141#0;
+for(jj=1,141) begin
+  th0=2*pi*(jj-1)*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  mtb280[jj]=mag0;ptb280[jj]=pha0;
+end;
+for(jj=1,141) begin
+  ktv[jj]=sp280[jj]/(sxb280[jj]+1e-30);dtv[jj]=phiyb280[jj]-phixb280[jj];
+end;
+savetab([ffb,sxb280,sp280,phixb280,phiyb280,mtb280,ptb280,ktv,dtv],
+  extractfilepath(getprojectfilename(pid))+"resb280.dat");
+// Bilinear 560 √ц
+dt=1/560;
+rk=2/dt;dd=aa*rk*rk+bb0*rk+1;c0=1/dd;c1=2/dd;c2=c0;d1=(2-2*aa*rk*rk)/dd;
+  d2=(aa*rk*rk-bb0*rk+1)/dd;
+var bm560:array=561#0;
+var bp560:array=561#0;
+for(jj=1,561) begin
+  th0=2*pi*ff[jj]*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  bm560[jj]=mag0;bp560[jj]=pha0;
+end;
+lo0=0;hi0=0.5/dt;dc0=(c0+c1+c2)/(1+d1+d2);
+for(jj=1,45) begin
+  fc0=(lo0+hi0)/2;th0=2*pi*fc0*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  pick0=(1+sign(mag0-dc0/sqrt(2)))/2;lo0=pick0*fc0+(1-pick0)*lo0;
+  hi0=(1-pick0)*fc0+pick0*hi0;
+end;
+zr0=(-d1+sqrt(d1*d1-4*d2))/2;zr1=-d1-zr0;
+ccb560=[c0,c1,c2,d1,d2,zr0,zr1,dc0,fc0];
+var st560:array=39#0;
+var bs560:array=39#0;
+aold=0;aold2=0;taps=[c0,c1,c2,0];
+for(jj=1,13) begin
+  uimp=taps[min(jj,4)];
+  resp0=uimp/dt-d1*aold-d2*aold2;aold2=aold;aold=resp0;
+  bs560[3*jj-1]=resp0;
+  st560[3*jj-2]=(jj-1)*1000*dt;st560[3*jj-1]=(jj-1)*1000*dt;
+  st560[3*jj]=(jj-1)*1000*dt;
+end;
+var vals560:array=560#0;
+tt560=linspace(0,559,560);
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Step19\Bilinear19_x.dat");
+for(jj=1,560) vals560[jj]=mm[2,jj+2240];
+var sxb560:array=141#0;
+var phixb560:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals560*cos(2*pi*kk*tt560/560))/280;
+  im0=-sum(vals560*sin(2*pi*kk*tt560/560))/280;
+  sxb560[kk+1]=sqrt(re0*re0+im0*im0);phixb560[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sxb560[1]=sxb560[1]/2;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Step19\Bilinear19_y.dat");
+for(jj=1,560) vals560[jj]=mm[2,jj+2240];
+var sp560:array=141#0;
+var phiyb560:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals560*cos(2*pi*kk*tt560/560))/280;
+  im0=-sum(vals560*sin(2*pi*kk*tt560/560))/280;
+  sp560[kk+1]=sqrt(re0*re0+im0*im0);phiyb560[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sp560[1]=sp560[1]/2;
+var mtb560:array=141#0;
+var ptb560:array=141#0;
+for(jj=1,141) begin
+  th0=2*pi*(jj-1)*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  mtb560[jj]=mag0;ptb560[jj]=pha0;
+end;
+for(jj=1,141) begin
+  ktv[jj]=sp560[jj]/(sxb560[jj]+1e-30);dtv[jj]=phiyb560[jj]-phixb560[jj];
+end;
+savetab([ffb,sxb560,sp560,phixb560,phiyb560,mtb560,ptb560,ktv,dtv],
+  extractfilepath(getprojectfilename(pid))+"resb560.dat");
+// Bilinear 1120 √ц
+dt=1/1120;
+rk=2/dt;dd=aa*rk*rk+bb0*rk+1;c0=1/dd;c1=2/dd;c2=c0;d1=(2-2*aa*rk*rk)/dd;
+  d2=(aa*rk*rk-bb0*rk+1)/dd;
+var bm1120:array=561#0;
+var bp1120:array=561#0;
+for(jj=1,561) begin
+  th0=2*pi*ff[jj]*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  bm1120[jj]=mag0;bp1120[jj]=pha0;
+end;
+lo0=0;hi0=0.5/dt;dc0=(c0+c1+c2)/(1+d1+d2);
+for(jj=1,45) begin
+  fc0=(lo0+hi0)/2;th0=2*pi*fc0*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  pick0=(1+sign(mag0-dc0/sqrt(2)))/2;lo0=pick0*fc0+(1-pick0)*lo0;
+  hi0=(1-pick0)*fc0+pick0*hi0;
+end;
+zr0=(-d1+sqrt(d1*d1-4*d2))/2;zr1=-d1-zr0;
+ccb1120=[c0,c1,c2,d1,d2,zr0,zr1,dc0,fc0];
+var st1120:array=75#0;
+var bs1120:array=75#0;
+aold=0;aold2=0;taps=[c0,c1,c2,0];
+for(jj=1,25) begin
+  uimp=taps[min(jj,4)];
+  resp0=uimp/dt-d1*aold-d2*aold2;aold2=aold;aold=resp0;
+  bs1120[3*jj-1]=resp0;
+  st1120[3*jj-2]=(jj-1)*1000*dt;st1120[3*jj-1]=(jj-1)*1000*dt;
+  st1120[3*jj]=(jj-1)*1000*dt;
+end;
+var vals1120:array=1120#0;
+tt1120=linspace(0,1119,1120);
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Fast19\Bilinear19_x.dat");
+for(jj=1,1120) vals1120[jj]=mm[2,jj+4480];
+var sxb1120:array=141#0;
+var phixb1120:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals1120*cos(2*pi*kk*tt1120/1120))/560;
+  im0=-sum(vals1120*sin(2*pi*kk*tt1120/1120))/560;
+  sxb1120[kk+1]=sqrt(re0*re0+im0*im0);phixb1120[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sxb1120[1]=sxb1120[1]/2;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Fast19\Bilinear19_y.dat");
+for(jj=1,1120) vals1120[jj]=mm[2,jj+4480];
+var sp1120:array=141#0;
+var phiyb1120:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals1120*cos(2*pi*kk*tt1120/1120))/560;
+  im0=-sum(vals1120*sin(2*pi*kk*tt1120/1120))/560;
+  sp1120[kk+1]=sqrt(re0*re0+im0*im0);phiyb1120[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sp1120[1]=sp1120[1]/2;
+var mtb1120:array=141#0;
+var ptb1120:array=141#0;
+for(jj=1,141) begin
+  th0=2*pi*(jj-1)*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  mtb1120[jj]=mag0;ptb1120[jj]=pha0;
+end;
+for(jj=1,141) begin
+  ktv[jj]=sp1120[jj]/(sxb1120[jj]+1e-30);dtv[jj]=phiyb1120[jj]-phixb1120[jj];
+end;
+savetab([ffb,sxb1120,sp1120,phixb1120,phiyb1120,mtb1120,ptb1120,ktv,dtv],
+  extractfilepath(getprojectfilename(pid))+"resb1120.dat");
+// Impulse 280 √ц
+dt=1/280;
+rr1=exp(pp1*dt);rr2=exp(pp2*dt);c0=0;c1=dt*(rr1-rr2)/(aa*(pp1-pp2));c2=0;d1=-rr1-rr2;
+  d2=rr1*rr2;
+var im280:array=561#0;
+var ip280:array=561#0;
+for(jj=1,561) begin
+  th0=2*pi*ff[jj]*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  im280[jj]=mag0;ip280[jj]=pha0;
+end;
+lo0=0;hi0=0.5/dt;dc0=(c0+c1+c2)/(1+d1+d2);
+for(jj=1,45) begin
+  fc0=(lo0+hi0)/2;th0=2*pi*fc0*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  pick0=(1+sign(mag0-dc0/sqrt(2)))/2;lo0=pick0*fc0+(1-pick0)*lo0;
+  hi0=(1-pick0)*fc0+pick0*hi0;
+end;
+zr0=(-d1+sqrt(d1*d1-4*d2))/2;zr1=-d1-zr0;
+cci280=[c0,c1,c2,d1,d2,zr0,zr1,dc0,fc0];
+var is280:array=21#0;
+aold=0;aold2=0;taps=[c0,c1,c2,0];
+for(jj=1,7) begin
+  uimp=taps[min(jj,4)];
+  resp0=uimp/dt-d1*aold-d2*aold2;aold2=aold;aold=resp0;
+  is280[3*jj-1]=resp0;
+end;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Main19\Impulse19_x.dat");
+for(jj=1,280) vals280[jj]=mm[2,jj+1120];
+var sxi280:array=141#0;
+var phixi280:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals280*cos(2*pi*kk*tt280/280))/140;
+  im0=-sum(vals280*sin(2*pi*kk*tt280/280))/140;
+  sxi280[kk+1]=sqrt(re0*re0+im0*im0);phixi280[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sxi280[1]=sxi280[1]/2;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Main19\Impulse19_y.dat");
+for(jj=1,280) vals280[jj]=mm[2,jj+1120];
+var syi280:array=141#0;
+var phiyi280:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals280*cos(2*pi*kk*tt280/280))/140;
+  im0=-sum(vals280*sin(2*pi*kk*tt280/280))/140;
+  syi280[kk+1]=sqrt(re0*re0+im0*im0);phiyi280[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+syi280[1]=syi280[1]/2;
+var mti280:array=141#0;
+var pti280:array=141#0;
+for(jj=1,141) begin
+  th0=2*pi*(jj-1)*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  mti280[jj]=mag0;pti280[jj]=pha0;
+end;
+for(jj=1,141) begin
+  ktv[jj]=syi280[jj]/(sxi280[jj]+1e-30);dtv[jj]=phiyi280[jj]-phixi280[jj];
+end;
+savetab([ffb,sxi280,syi280,phixi280,phiyi280,mti280,pti280,ktv,dtv],
+  extractfilepath(getprojectfilename(pid))+"resi280.dat");
+// Impulse 560 √ц
+dt=1/560;
+rr1=exp(pp1*dt);rr2=exp(pp2*dt);c0=0;c1=dt*(rr1-rr2)/(aa*(pp1-pp2));c2=0;d1=-rr1-rr2;
+  d2=rr1*rr2;
+var im560:array=561#0;
+var ip560:array=561#0;
+for(jj=1,561) begin
+  th0=2*pi*ff[jj]*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  im560[jj]=mag0;ip560[jj]=pha0;
+end;
+lo0=0;hi0=0.5/dt;dc0=(c0+c1+c2)/(1+d1+d2);
+for(jj=1,45) begin
+  fc0=(lo0+hi0)/2;th0=2*pi*fc0*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  pick0=(1+sign(mag0-dc0/sqrt(2)))/2;lo0=pick0*fc0+(1-pick0)*lo0;
+  hi0=(1-pick0)*fc0+pick0*hi0;
+end;
+zr0=(-d1+sqrt(d1*d1-4*d2))/2;zr1=-d1-zr0;
+cci560=[c0,c1,c2,d1,d2,zr0,zr1,dc0,fc0];
+var is560:array=39#0;
+aold=0;aold2=0;taps=[c0,c1,c2,0];
+for(jj=1,13) begin
+  uimp=taps[min(jj,4)];
+  resp0=uimp/dt-d1*aold-d2*aold2;aold2=aold;aold=resp0;
+  is560[3*jj-1]=resp0;
+end;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Step19\Impulse19_x.dat");
+for(jj=1,560) vals560[jj]=mm[2,jj+2240];
+var sxi560:array=141#0;
+var phixi560:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals560*cos(2*pi*kk*tt560/560))/280;
+  im0=-sum(vals560*sin(2*pi*kk*tt560/560))/280;
+  sxi560[kk+1]=sqrt(re0*re0+im0*im0);phixi560[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sxi560[1]=sxi560[1]/2;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Step19\Impulse19_y.dat");
+for(jj=1,560) vals560[jj]=mm[2,jj+2240];
+var syi560:array=141#0;
+var phiyi560:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals560*cos(2*pi*kk*tt560/560))/280;
+  im0=-sum(vals560*sin(2*pi*kk*tt560/560))/280;
+  syi560[kk+1]=sqrt(re0*re0+im0*im0);phiyi560[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+syi560[1]=syi560[1]/2;
+var mti560:array=141#0;
+var pti560:array=141#0;
+for(jj=1,141) begin
+  th0=2*pi*(jj-1)*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  mti560[jj]=mag0;pti560[jj]=pha0;
+end;
+for(jj=1,141) begin
+  ktv[jj]=syi560[jj]/(sxi560[jj]+1e-30);dtv[jj]=phiyi560[jj]-phixi560[jj];
+end;
+savetab([ffb,sxi560,syi560,phixi560,phiyi560,mti560,pti560,ktv,dtv],
+  extractfilepath(getprojectfilename(pid))+"resi560.dat");
+// Impulse 1120 √ц
+dt=1/1120;
+rr1=exp(pp1*dt);rr2=exp(pp2*dt);c0=0;c1=dt*(rr1-rr2)/(aa*(pp1-pp2));c2=0;d1=-rr1-rr2;
+  d2=rr1*rr2;
+var im1120:array=561#0;
+var ip1120:array=561#0;
+for(jj=1,561) begin
+  th0=2*pi*ff[jj]*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  im1120[jj]=mag0;ip1120[jj]=pha0;
+end;
+lo0=0;hi0=0.5/dt;dc0=(c0+c1+c2)/(1+d1+d2);
+for(jj=1,45) begin
+  fc0=(lo0+hi0)/2;th0=2*pi*fc0*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  pick0=(1+sign(mag0-dc0/sqrt(2)))/2;lo0=pick0*fc0+(1-pick0)*lo0;
+  hi0=(1-pick0)*fc0+pick0*hi0;
+end;
+zr0=(-d1+sqrt(d1*d1-4*d2))/2;zr1=-d1-zr0;
+cci1120=[c0,c1,c2,d1,d2,zr0,zr1,dc0,fc0];
+var is1120:array=75#0;
+aold=0;aold2=0;taps=[c0,c1,c2,0];
+for(jj=1,25) begin
+  uimp=taps[min(jj,4)];
+  resp0=uimp/dt-d1*aold-d2*aold2;aold2=aold;aold=resp0;
+  is1120[3*jj-1]=resp0;
+end;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Fast19\Impulse19_x.dat");
+for(jj=1,1120) vals1120[jj]=mm[2,jj+4480];
+var sxi1120:array=141#0;
+var phixi1120:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals1120*cos(2*pi*kk*tt1120/1120))/560;
+  im0=-sum(vals1120*sin(2*pi*kk*tt1120/1120))/560;
+  sxi1120[kk+1]=sqrt(re0*re0+im0*im0);phixi1120[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sxi1120[1]=sxi1120[1]/2;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Fast19\Impulse19_y.dat");
+for(jj=1,1120) vals1120[jj]=mm[2,jj+4480];
+var syi1120:array=141#0;
+var phiyi1120:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals1120*cos(2*pi*kk*tt1120/1120))/560;
+  im0=-sum(vals1120*sin(2*pi*kk*tt1120/1120))/560;
+  syi1120[kk+1]=sqrt(re0*re0+im0*im0);phiyi1120[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+syi1120[1]=syi1120[1]/2;
+var mti1120:array=141#0;
+var pti1120:array=141#0;
+for(jj=1,141) begin
+  th0=2*pi*(jj-1)*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  mti1120[jj]=mag0;pti1120[jj]=pha0;
+end;
+for(jj=1,141) begin
+  ktv[jj]=syi1120[jj]/(sxi1120[jj]+1e-30);dtv[jj]=phiyi1120[jj]-phixi1120[jj];
+end;
+savetab([ffb,sxi1120,syi1120,phixi1120,phiyi1120,mti1120,pti1120,ktv,dtv],
+  extractfilepath(getprojectfilename(pid))+"resi1120.dat");
+// Euler 280 √ц
+dt=1/280;
+rk=1/dt;dd=aa*rk*rk+bb0*rk+1;c0=1/dd;c1=0;c2=0;d1=(-2*aa*rk*rk-bb0*rk)/dd;
+  d2=aa*rk*rk/dd;
+var em280:array=561#0;
+var ep280:array=561#0;
+for(jj=1,561) begin
+  th0=2*pi*ff[jj]*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  em280[jj]=mag0;ep280[jj]=pha0;
+end;
+lo0=0;hi0=0.5/dt;dc0=(c0+c1+c2)/(1+d1+d2);
+for(jj=1,45) begin
+  fc0=(lo0+hi0)/2;th0=2*pi*fc0*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  pick0=(1+sign(mag0-dc0/sqrt(2)))/2;lo0=pick0*fc0+(1-pick0)*lo0;
+  hi0=(1-pick0)*fc0+pick0*hi0;
+end;
+zr0=(-d1+sqrt(d1*d1-4*d2))/2;zr1=-d1-zr0;
+cce280=[c0,c1,c2,d1,d2,zr0,zr1,dc0,fc0];
+var es280:array=21#0;
+aold=0;aold2=0;taps=[c0,c1,c2,0];
+for(jj=1,7) begin
+  uimp=taps[min(jj,4)];
+  resp0=uimp/dt-d1*aold-d2*aold2;aold2=aold;aold=resp0;
+  es280[3*jj-1]=resp0;
+end;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Euler280\Euler19_x.dat");
+for(jj=1,280) vals280[jj]=mm[2,jj+1120];
+var sxe280:array=141#0;
+var phixe280:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals280*cos(2*pi*kk*tt280/280))/140;
+  im0=-sum(vals280*sin(2*pi*kk*tt280/280))/140;
+  sxe280[kk+1]=sqrt(re0*re0+im0*im0);phixe280[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sxe280[1]=sxe280[1]/2;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Euler280\Euler19_y.dat");
+for(jj=1,280) vals280[jj]=mm[2,jj+1120];
+var sye280:array=141#0;
+var phiye280:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals280*cos(2*pi*kk*tt280/280))/140;
+  im0=-sum(vals280*sin(2*pi*kk*tt280/280))/140;
+  sye280[kk+1]=sqrt(re0*re0+im0*im0);phiye280[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sye280[1]=sye280[1]/2;
+var mte280:array=141#0;
+var pte280:array=141#0;
+for(jj=1,141) begin
+  th0=2*pi*(jj-1)*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  mte280[jj]=mag0;pte280[jj]=pha0;
+end;
+for(jj=1,141) begin
+  ktv[jj]=sye280[jj]/(sxe280[jj]+1e-30);dtv[jj]=phiye280[jj]-phixe280[jj];
+end;
+savetab([ffb,sxe280,sye280,phixe280,phiye280,mte280,pte280,ktv,dtv],
+  extractfilepath(getprojectfilename(pid))+"rese280.dat");
+// Euler 560 √ц
+dt=1/560;
+rk=1/dt;dd=aa*rk*rk+bb0*rk+1;c0=1/dd;c1=0;c2=0;d1=(-2*aa*rk*rk-bb0*rk)/dd;
+  d2=aa*rk*rk/dd;
+var em560:array=561#0;
+var ep560:array=561#0;
+for(jj=1,561) begin
+  th0=2*pi*ff[jj]*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  em560[jj]=mag0;ep560[jj]=pha0;
+end;
+lo0=0;hi0=0.5/dt;dc0=(c0+c1+c2)/(1+d1+d2);
+for(jj=1,45) begin
+  fc0=(lo0+hi0)/2;th0=2*pi*fc0*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  pick0=(1+sign(mag0-dc0/sqrt(2)))/2;lo0=pick0*fc0+(1-pick0)*lo0;
+  hi0=(1-pick0)*fc0+pick0*hi0;
+end;
+zr0=(-d1+sqrt(d1*d1-4*d2))/2;zr1=-d1-zr0;
+cce560=[c0,c1,c2,d1,d2,zr0,zr1,dc0,fc0];
+var es560:array=39#0;
+aold=0;aold2=0;taps=[c0,c1,c2,0];
+for(jj=1,13) begin
+  uimp=taps[min(jj,4)];
+  resp0=uimp/dt-d1*aold-d2*aold2;aold2=aold;aold=resp0;
+  es560[3*jj-1]=resp0;
+end;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Euler560\Euler19_x.dat");
+for(jj=1,560) vals560[jj]=mm[2,jj+2240];
+var sxe560:array=141#0;
+var phixe560:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals560*cos(2*pi*kk*tt560/560))/280;
+  im0=-sum(vals560*sin(2*pi*kk*tt560/560))/280;
+  sxe560[kk+1]=sqrt(re0*re0+im0*im0);phixe560[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sxe560[1]=sxe560[1]/2;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Euler560\Euler19_y.dat");
+for(jj=1,560) vals560[jj]=mm[2,jj+2240];
+var sye560:array=141#0;
+var phiye560:array=141#0;
+for(kk=0,140) begin
+  re0=sum(vals560*cos(2*pi*kk*tt560/560))/280;
+  im0=-sum(vals560*sin(2*pi*kk*tt560/560))/280;
+  sye560[kk+1]=sqrt(re0*re0+im0*im0);phiye560[kk+1]=atan2(re0,-im0)*180/pi;
+end;
+sye560[1]=sye560[1]/2;
+var mte560:array=141#0;
+var pte560:array=141#0;
+for(jj=1,141) begin
+  th0=2*pi*(jj-1)*dt;
+  nr0=(c0+c2)*cos(th0)+c1;ni0=(c0-c2)*sin(th0);
+  dr0=(1+d2)*cos(th0)+d1;di0=(1-d2)*sin(th0);
+  mag0=sqrt((nr0*nr0+ni0*ni0)/(dr0*dr0+di0*di0));
+  pha0=atan2(ni0*dr0-nr0*di0,nr0*dr0+ni0*di0)*180/pi;
+  mte560[jj]=mag0;pte560[jj]=pha0;
+end;
+for(jj=1,141) begin
+  ktv[jj]=sye560[jj]/(sxe560[jj]+1e-30);dtv[jj]=phiye560[jj]-phixe560[jj];
+end;
+savetab([ffb,sxe560,sye560,phixe560,phiye560,mte560,pte560,ktv,dtv],
+  extractfilepath(getprojectfilename(pid))+"rese560.dat");
+savetab([ccb280,ccb560,ccb1120,cci280,cci560,cci1120,cce280,cce560],
+  extractfilepath(getprojectfilename(pid))+"coeff.dat");
+// —тандартное отклонение по всему интервалу, включа€ конечный отсчет
+var vnoise:array=1401#0;
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Noise19\Bilinear19_x.dat");
+for(jj=1,1401) vnoise[jj]=mm[2,jj];
+avn=sum(vnoise)/1401;
+for(jj=1,1401) vnoise[jj]=(vnoise[jj]-avn)*(vnoise[jj]-avn);
+sigx=sqrt(sum(vnoise)/1401);
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Noise19\Bilinear19_y.dat");
+for(jj=1,1401) vnoise[jj]=mm[2,jj];
+avn=sum(vnoise)/1401;
+for(jj=1,1401) vnoise[jj]=(vnoise[jj]-avn)*(vnoise[jj]-avn);
+sigy=sqrt(sum(vnoise)/1401);
+noiseBilinear=[sigx,sigy,sigy/sigx];
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Noise19\Impulse19_x.dat");
+for(jj=1,1401) vnoise[jj]=mm[2,jj];
+avn=sum(vnoise)/1401;
+for(jj=1,1401) vnoise[jj]=(vnoise[jj]-avn)*(vnoise[jj]-avn);
+sigx=sqrt(sum(vnoise)/1401);
+mm=loadtab(extractfilepath(getprojectfilename(pid))+"..\Noise19\Impulse19_y.dat");
+for(jj=1,1401) vnoise[jj]=mm[2,jj];
+avn=sum(vnoise)/1401;
+for(jj=1,1401) vnoise[jj]=(vnoise[jj]-avn)*(vnoise[jj]-avn);
+sigy=sqrt(sum(vnoise)/1401);
+noiseImpulse=[sigx,sigy,sigy/sigx];
+savetab([noiseBilinear,noiseImpulse],extractfilepath(getprojectfilename(pid))+
+  "std.dat");
+setpropformula(getobj(1),"a",datatostr(xp1));
+setpropformula(getobj(3),"a",datatostr(yp));
+setpropformula(getobj(5),"a",datatostr(xp2));
+setpropformula(getobj(7),"a",datatostr(yp));
+setpropformula(getobj(10),"a",datatostr(tm));
+setpropformula(getobj(12),"a",datatostr(ha));
+setpropformula(getobj(15),"a",datatostr(fa));
+setpropformula(getobj(17),"a",datatostr(am));
+setpropformula(getobj(19),"a",datatostr(fxcut));
+setpropformula(getobj(21),"a",datatostr(lev));
+setpropformula(getobj(24),"a",datatostr(fa));
+setpropformula(getobj(26),"a",datatostr(ap));
+setpropformula(getobj(29),"a",datatostr(ff));
+setpropformula(getobj(31),"a",datatostr(hm));
+setpropformula(getobj(33),"a",datatostr(ff));
+setpropformula(getobj(35),"a",datatostr(im280));
+setpropformula(getobj(37),"a",datatostr(ff));
+setpropformula(getobj(39),"a",datatostr(im560));
+setpropformula(getobj(41),"a",datatostr(ff));
+setpropformula(getobj(43),"a",datatostr(im1120));
+setpropformula(getobj(46),"a",datatostr(ff));
+setpropformula(getobj(48),"a",datatostr(hp));
+setpropformula(getobj(50),"a",datatostr(ff));
+setpropformula(getobj(52),"a",datatostr(ip280));
+setpropformula(getobj(54),"a",datatostr(ff));
+setpropformula(getobj(56),"a",datatostr(ip560));
+setpropformula(getobj(58),"a",datatostr(ff));
+setpropformula(getobj(60),"a",datatostr(ip1120));
+setpropformula(getobj(63),"a",datatostr(tm));
+setpropformula(getobj(65),"a",datatostr(ha));
+setpropformula(getobj(67),"a",datatostr(st280));
+setpropformula(getobj(69),"a",datatostr(is280));
+setpropformula(getobj(72),"a",datatostr(tm));
+setpropformula(getobj(74),"a",datatostr(ha));
+setpropformula(getobj(76),"a",datatostr(st560));
+setpropformula(getobj(78),"a",datatostr(is560));
+setpropformula(getobj(81),"a",datatostr(ff));
+setpropformula(getobj(83),"a",datatostr(hm));
+setpropformula(getobj(85),"a",datatostr(ff));
+setpropformula(getobj(87),"a",datatostr(bm280));
+setpropformula(getobj(89),"a",datatostr(ff));
+setpropformula(getobj(91),"a",datatostr(bm560));
+setpropformula(getobj(93),"a",datatostr(ff));
+setpropformula(getobj(95),"a",datatostr(bm1120));
+setpropformula(getobj(98),"a",datatostr(ff));
+setpropformula(getobj(100),"a",datatostr(hp));
+setpropformula(getobj(102),"a",datatostr(ff));
+setpropformula(getobj(104),"a",datatostr(bp280));
+setpropformula(getobj(106),"a",datatostr(ff));
+setpropformula(getobj(108),"a",datatostr(bp560));
+setpropformula(getobj(110),"a",datatostr(ff));
+setpropformula(getobj(112),"a",datatostr(bp1120));
+setpropformula(getobj(115),"a",datatostr(tm));
+setpropformula(getobj(117),"a",datatostr(ha));
+setpropformula(getobj(119),"a",datatostr(st280));
+setpropformula(getobj(121),"a",datatostr(bs280));
+setpropformula(getobj(124),"a",datatostr(tm));
+setpropformula(getobj(126),"a",datatostr(ha));
+setpropformula(getobj(128),"a",datatostr(st560));
+setpropformula(getobj(130),"a",datatostr(bs560));
+setpropformula(getobj(133),"a",datatostr(ff));
+setpropformula(getobj(135),"a",datatostr(hm));
+setpropformula(getobj(137),"a",datatostr(ff));
+setpropformula(getobj(139),"a",datatostr(em280));
+setpropformula(getobj(141),"a",datatostr(ff));
+setpropformula(getobj(143),"a",datatostr(em560));
+setpropformula(getobj(146),"a",datatostr(ff));
+setpropformula(getobj(148),"a",datatostr(hp));
+setpropformula(getobj(150),"a",datatostr(ff));
+setpropformula(getobj(152),"a",datatostr(ep280));
+setpropformula(getobj(154),"a",datatostr(ff));
+setpropformula(getobj(156),"a",datatostr(ep560));
+setpropformula(getobj(159),"a",datatostr(tm));
+setpropformula(getobj(161),"a",datatostr(ha));
+setpropformula(getobj(163),"a",datatostr(st280));
+setpropformula(getobj(165),"a",datatostr(es280));
+setpropformula(getobj(168),"a",datatostr(tm));
+setpropformula(getobj(170),"a",datatostr(ha));
+setpropformula(getobj(172),"a",datatostr(st560));
+setpropformula(getobj(174),"a",datatostr(es560));
+setpropformula(getobj(177),"a",datatostr(tm));
+setpropformula(getobj(179),"a",datatostr(ha));
+setpropformula(getobj(181),"a",datatostr(st1120));
+setpropformula(getobj(183),"a",datatostr(is1120));
+setpropformula(getobj(186),"a",datatostr(tm));
+setpropformula(getobj(188),"a",datatostr(ha));
+setpropformula(getobj(190),"a",datatostr(st1120));
+setpropformula(getobj(192),"a",datatostr(bs1120));
+setpropformula(getobj(195),"a",datatostr(ffb));
+setpropformula(getobj(197),"a",datatostr(sp560));
+setpropformula(getobj(200),"a",datatostr(ffb));
+setpropformula(getobj(202),"a",datatostr(sp1120));
+saveproject(pid,extractfilepath(getprojectfilename(pid))+"Updated.prt");

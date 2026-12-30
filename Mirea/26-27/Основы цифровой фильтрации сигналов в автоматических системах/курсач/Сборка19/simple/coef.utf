@@ -1,0 +1,18 @@
+function coeff(fs,kind)
+  a=2.524284e-6;
+  b=0.003519;
+  if kind<1.5 then begin
+    s=sqrt(b*b-4*a);
+    u=exp((-b+s)/(2*a*fs));
+    v=exp((-b-s)/(2*a*fs));
+    coeff=[0,(u-v)/(fs*s),0,-u-v,u*v];
+  end else begin
+    k=2*fs;
+    if kind>2.5 then k=fs;
+    d=a*k*k+b*k+1;
+    if kind>2.5 then
+      coeff=[1/d,0,0,(-2*a*k*k-b*k)/d,a*k*k/d]
+    else
+      coeff=[1/d,2/d,1/d,(2-2*a*k*k)/d,(a*k*k-b*k+1)/d];
+  end;
+end;

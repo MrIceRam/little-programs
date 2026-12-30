@@ -1,0 +1,6 @@
+var bb,ll,pid:integer;
+pid=getcurrentprojectid;bb=getobj(2);
+setobjpoint(bb,4,(-1000,-190));
+setblocklabel(bb,"Нормальный шум"+chr(13)+chr(10)+"Математическое ожидание     "+getpropasstring(bb,"m")+chr(13)+chr(10)+"СКО     "+getpropasstring(bb,"d"));
+zoomrect(-1060,-270,-660,-90);
+savescreenshot("FOLDER\param.png",2);

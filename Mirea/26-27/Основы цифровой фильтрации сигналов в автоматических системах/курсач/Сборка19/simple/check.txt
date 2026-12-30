@@ -1,0 +1,30 @@
+function coeff(fs,kind)
+  a=2.524284e-6;
+  b=0.003519;
+  if kind<1.5 then begin
+    s=sqrt(b*b-4*a);
+    u=exp((-b+s)/(2*a*fs));
+    v=exp((-b-s)/(2*a*fs));
+    coeff=[0,(u-v)/(fs*s),0,-u-v,u*v];
+  end else begin
+    k=2*fs;
+    if kind>2.5 then k=fs;
+    d=a*k*k+b*k+1;
+    if kind>2.5 then
+      coeff=[1/d,0,0,(-2*a*k*k-b*k)/d,a*k*k/d]
+    else
+      coeff=[1/d,2/d,1/d,(2-2*a*k*k)/d,(a*k*k-b*k+1)/d];
+  end;
+end;
+function response(c,fs,freq)
+  q=exp(-2i*pi*freq/fs);
+  response=(c[1]+c[2]*q+c[3]*q*q)/(1+c[4]*q+c[5]*q*q);
+end;
+c1=coeff(280,1);
+c2=coeff(280,2);
+c3=coeff(280,3);
+savetab([c1,c2,c3],"coeff.dat");
+h1=response(c1,280,55);
+h2=response(c2,280,55);
+h3=response(c3,280,55);
+savetab([[abs(h1),abs(h2),abs(h3)],[arg(h1),arg(h2),arg(h3)]],"gain.dat");

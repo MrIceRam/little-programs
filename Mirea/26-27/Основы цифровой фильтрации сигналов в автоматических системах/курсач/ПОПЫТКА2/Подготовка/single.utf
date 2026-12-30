@@ -1,0 +1,29 @@
+input fs;
+output f[561],fd[561],ma[561],md[561];
+output fp[561],fq[561],pa[561],pd[561];
+output t[441],ts[75],ha[441],hs[75];
+var j:integer, pulse:array=25#0;
+a=2.524284e-6; b=0.003519;
+s=sqrt(b*b-4*a);
+p1=(-b+s)/(2*a); p2=(-b-s)/(2*a);
+COEFF
+f=linspace(0,139.999,561);
+fd=f; fp=f; fq=f;
+for(j=1,561) begin
+  w=2*pi*f[j];
+  h=1/(1-a*w*w+1i*b*w);
+  q=exp(-1i*w/fs);
+  g=(num[1]+num[2]*q+num[3]*q*q)/(1+den[2]*q+den[3]*q*q);
+  ma[j]=abs(h); md[j]=abs(g);
+  pa[j]=arg(h)*180/pi; pd[j]=arg(g)*180/pi;
+end;
+t=linspace(0,22,441);
+ha=(exp(p1*t/1000)-exp(p2*t/1000))/s;
+pulse[1]=1;
+hd=filter(num,den,pulse);
+for(j=1,25) begin
+  ts[3*j-2]=(j-1)*1000/fs;
+  ts[3*j-1]=ts[3*j-2];
+  ts[3*j]=ts[3*j-2];
+  hs[3*j-1]=hd[j]*fs;
+end;

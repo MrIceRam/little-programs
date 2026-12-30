@@ -1,0 +1,17 @@
+var gg:integer;
+gg=getgraphicidbyengine(getengineofblock(getobj(20)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main0input.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(26)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main0direct.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(44)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main0canon.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(22)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main0sxplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(25)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main0syplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(43)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main0swplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(65)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main1input.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(71)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main1direct.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(89)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main1canon.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(67)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main1sxplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(70)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main1syplot.png");
+gg=getgraphicidbyengine(getengineofblock(getobj(88)));savegraphicscreenshot(gg,2,"D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Main1swplot.png");
+zoomrect(-1024,-510,36,86);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\MainD.png",2);
+zoomrect(-1024,44,36,518);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\MainC.png",2);
+zoomrect(0,-510,1024,510);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\MainI.png",2);
+zoomrect(-1024,-510,1024,510);savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\ќсновы цифровой фильтрации сигналов в автоматических системах\курсач\—борка19\Mainall.png",2);

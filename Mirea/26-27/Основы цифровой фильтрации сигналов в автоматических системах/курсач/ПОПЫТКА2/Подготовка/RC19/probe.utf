@@ -1,0 +1,8 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;ll=createstringlist;
+bb=getobj(3);addstringlist(ll,datatostr(3)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(4);addstringlist(ll,datatostr(4)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(5);addstringlist(ll,datatostr(5)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(6);addstringlist(ll,datatostr(6)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(7);addstringlist(ll,datatostr(7)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\RC19\ids.log");

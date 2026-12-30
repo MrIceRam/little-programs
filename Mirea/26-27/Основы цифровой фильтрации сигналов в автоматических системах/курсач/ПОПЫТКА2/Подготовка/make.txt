@@ -1,0 +1,9 @@
+var pid,bb:integer;
+pid=getcurrentprojectid;
+bb=createblock(pid,"Синусоида");
+bb=createblock(pid,"Нормальный шум");
+bb=createblock(pid,"Запаздывание на период квантования");
+bb=createblock(pid,"Спектральная плотность");
+saveproject(pid,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\part.prt");
+bb=createblock(pid,"Дискретная передаточная ф-я обратного аргумента");
+saveproject(pid,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\ПОПЫТКА2\Подготовка\full.prt");

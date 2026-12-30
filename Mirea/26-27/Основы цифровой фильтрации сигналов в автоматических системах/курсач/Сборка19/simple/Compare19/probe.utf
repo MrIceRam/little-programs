@@ -1,0 +1,17 @@
+var pid,ll,bb,ww,gg,ii,jj,kk:integer;
+pid=getcurrentprojectid;ll=createstringlist;
+bb=getobj(3);addstringlist(ll,datatostr(3)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(4);addstringlist(ll,datatostr(4)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(5);addstringlist(ll,datatostr(5)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(6);addstringlist(ll,datatostr(6)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(7);addstringlist(ll,datatostr(7)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(10);addstringlist(ll,datatostr(10)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(11);addstringlist(ll,datatostr(11)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(12);addstringlist(ll,datatostr(12)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(15);addstringlist(ll,datatostr(15)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(16);addstringlist(ll,datatostr(16)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(17);addstringlist(ll,datatostr(17)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(20);addstringlist(ll,datatostr(20)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(21);addstringlist(ll,datatostr(21)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+bb=getobj(22);addstringlist(ll,datatostr(22)+" "+getobjclassname(bb)+" "+datatostr(getblockportcount(bb)),0);
+savestringlisttofile(ll,"D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\simple\Compare19\ids.log");

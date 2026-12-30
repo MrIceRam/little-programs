@@ -1,0 +1,1 @@
+savescreenshot("D:\Programs\IT\little-programs\Mirea\26-27\Основы цифровой фильтрации сигналов в автоматических системах\курсач\Сборка19\Листинги\Compare19.png",2);

@@ -1,0 +1,22 @@
+input fs;
+output f[561],fi[561],f1[561],f2[561],f3[561];
+output ma[561],mi[561],m1[561],m2[561],m3[561];
+var j:integer;
+function mag(w,rate)
+  wa=2*rate*tan(w/(2*rate));
+  mag=1/abs(1-2.524284e-6*wa*wa+1i*0.003519*wa);
+end;
+a=2.524284e-6; b=0.003519;
+s=sqrt(b*b-4*a);
+u=exp((-b+s)/(2*a*fs)); v=exp((-b-s)/(2*a*fs));
+f=linspace(0,139.999,561);
+fi=f; f1=f; f2=f; f3=f;
+for(j=1,561) begin
+  w=2*pi*f[j];
+  ma[j]=1/abs(1-a*w*w+1i*b*w);
+  q=exp(-1i*w/fs);
+  mi[j]=abs((u-v)*q/(fs*s*(1-u*q)*(1-v*q)));
+  m1[j]=mag(w,fs);
+  m2[j]=mag(w,2*fs);
+  m3[j]=mag(w,3*fs);
+end;
